@@ -8,11 +8,11 @@ export const SITE = {
 } as const;
 
 /**
- * Lien d'invitation du canal WhatsApp de la bêta (NEXT_PUBLIC_WHATSAPP_CHANNEL_URL).
+ * Lien d'invitation du canal WhatsApp de la bêta (WHATSAPP_CHANNEL_URL).
  * Vide ou absent : les boutons s'affichent désactivés (ou sont masqués), le build ne casse pas.
  */
 export const WHATSAPP_CHANNEL_URL: string | undefined =
-  process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL?.trim() || undefined;
+  process.env.WHATSAPP_CHANNEL_URL?.trim() || undefined;
 
 /** Ton profil LinkedIn : à remplacer par ton adresse exacte. */
 export const WHATSAPP_CONTACT_URL = "https://wa.me/33668087235";

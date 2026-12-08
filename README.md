@@ -19,7 +19,7 @@ npm run dev                    # http://localhost:3000
 2. Neon > **Connect** : copie l'adresse **pooled** (contient `-pooler`) dans `DATABASE_URL`, et l'adresse **directe** dans `DATABASE_URL_UNPOOLED` (utilisée par `drizzle-kit`).
 3. `IP_HASH_SALT` : une chaîne secrète (`openssl rand -hex 32`).
 4. `NEXT_PUBLIC_SITE_URL` : l'adresse finale du site (SEO : canonical, sitemap, image de partage).
-5. `NEXT_PUBLIC_WHATSAPP_CHANNEL_URL` : lien d'invitation du canal WhatsApp de la bêta (voir plus bas).
+5. `WHATSAPP_CHANNEL_URL` : lien d'invitation du canal WhatsApp de la bêta (voir plus bas).
 6. `npm run db:push` crée la table. Pour les vrais environnements, préfère `npm run db:generate` puis `npm run db:migrate` (migrations versionnées dans `drizzle/`).
 7. Voir ou exporter les emails : `npm run db:studio` ou la console SQL de Neon (`select email, kind, created_at from waitlist;`).
 
@@ -29,7 +29,7 @@ Sur Vercel, ajoute les mêmes variables dans **Settings > Environment Variables*
 
 **Inscription à la bêta : canal WhatsApp** (`components/BetaJoin.tsx`, `components/Banner.tsx`, `components/Header.tsx`)
 - Le hero, la bannière et l'en-tête pointent vers le lien d'invitation du canal (`target="_blank" rel="noopener noreferrer"`). Le site ne collecte aucune donnée pour la bêta et ne reçoit pas les numéros.
-- Le lien vient de la variable **`NEXT_PUBLIC_WHATSAPP_CHANNEL_URL`** (lue dans `lib/site.ts`, export `WHATSAPP_CHANNEL_URL`). Elle est intégrée au build : après l'avoir changée sur Vercel, redéploie.
+- Le lien vient de la variable **`WHATSAPP_CHANNEL_URL`** (lue dans `lib/site.ts`, export `WHATSAPP_CHANNEL_URL`). Elle est intégrée au build : après l'avoir changée sur Vercel, redéploie.
 - **Si la variable est absente ou vide**, le build ne casse pas : le bouton du hero s'affiche désactivé (« Le canal WhatsApp ouvre bientôt. »), et le bouton de l'en-tête ainsi que le lien de la bannière sont masqués. Pense donc à la renseigner en production.
 
 **Table `waitlist` : conservée, en lecture seule côté site**
@@ -68,6 +68,6 @@ Sans l'en-tête, la réponse est 401.
 
 - **Pages légales : remplis `lib/legal.ts` une seule fois** (nom, SIREN, adresse, email, téléphone, TVA, région Neon, durée de conservation, prestataire d'emails, encore cité pour les inscrits existants). Les champs encore entre crochets s'affichent en jaune sur les pages. Fais relire par un juriste.
 - Remplace `LINKEDIN_URL` dans `lib/site.ts` par ton vrai lien LinkedIn.
-- Renseigne `NEXT_PUBLIC_WHATSAPP_CHANNEL_URL` dans `.env.local` et dans Vercel, puis teste le bouton.
+- Renseigne `WHATSAPP_CHANNEL_URL` dans `.env.local` et dans Vercel, puis teste le bouton.
 - La vidéo montre le logo de France Travail : vérifie leurs conditions d'usage avant la mise en ligne publique, ou retire cette scène.
 - Remplace `public/stage-radar-vsl.mp4` si tu refais la vidéo (musique synthétisée, à remplacer par une piste libre de droits si tu préfères).
