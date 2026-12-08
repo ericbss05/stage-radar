@@ -1,3 +1,5 @@
+import { WHATSAPP_CHANNEL_URL } from "@/lib/site";
+
 export default function Header() {
   return (
     <header className="fixed inset-x-0 top-[4.25rem] z-50 px-4">
@@ -6,7 +8,17 @@ export default function Header() {
           <span className="size-2 rounded-full bg-orange-500" aria-hidden="true" />
           <span>Stage Radar</span>
         </a>
-        <a className="btn btn-white btn-sm" href="#inscription">S’inscrire</a>
+        {WHATSAPP_CHANNEL_URL && (
+          <a
+            className="btn btn-white btn-sm"
+            href={WHATSAPP_CHANNEL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Rejoindre la bêta sur le canal WhatsApp (s’ouvre dans un nouvel onglet)"
+          >
+            Rejoindre la bêta
+          </a>
+        )}
       </div>
     </header>
   );

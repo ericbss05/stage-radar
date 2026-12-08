@@ -7,9 +7,12 @@ export const SITE = {
   locale: "fr_FR",
 } as const;
 
-/** Texte de consentement exact : il est enregistré avec chaque inscription. */
-export const CONSENT_TEXT =
-  "J'accepte de recevoir un email quand Stage Radar ouvre. Je peux me désinscrire à tout moment.";
+/**
+ * Lien d'invitation du canal WhatsApp de la bêta (NEXT_PUBLIC_WHATSAPP_CHANNEL_URL).
+ * Vide ou absent : les boutons s'affichent désactivés (ou sont masqués), le build ne casse pas.
+ */
+export const WHATSAPP_CHANNEL_URL: string | undefined =
+  process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL?.trim() || undefined;
 
 /** Ton profil LinkedIn : à remplacer par ton adresse exacte. */
-export const LINKEDIN_URL = "https://www.linkedin.com/in/eric-buisson-85b354298/";
+export const WHATSAPP_CONTACT_URL = "https://wa.me/33668087235";

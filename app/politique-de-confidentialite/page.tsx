@@ -4,7 +4,7 @@ import { LEGAL as L } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
-  description: "Comment Stage Radar traite votre adresse email pour vous prévenir de son ouverture.",
+  description: "Comment Stage Radar traite vos données : inscription à la bêta via un canal WhatsApp, sans collecte par le site.",
   alternates: { canonical: "/politique-de-confidentialite" },
 };
 
@@ -17,33 +17,34 @@ export default function Page() {
       </section>
       <section>
         <h2>Quelles données collectons-nous, et pourquoi ?</h2>
-        <p>Lorsque vous réservez votre place, nous enregistrons :</p>
-        <ul>
-          <li>votre <strong>adresse email</strong>, pour vous prévenir une seule fois de l’ouverture de Stage Radar ;</li>
-          <li>votre <strong>choix</strong> (stage, alternance ou les deux), pour adapter le service ;</li>
-          <li>la <strong>date de votre consentement</strong> et le texte que vous avez accepté, pour pouvoir prouver votre accord ;</li>
-          <li>une <strong>empreinte irréversible de votre adresse IP</strong> (l’adresse elle-même n’est pas conservée), pour limiter les inscriptions abusives ;</li>
-          <li>un <strong>identifiant technique de désinscription</strong>, pour que vous puissiez vous retirer en un clic.</li>
-        </ul>
-        <p>Fournir votre email est facultatif, mais sans lui nous ne pouvons pas vous prévenir de l’ouverture. Aucune décision automatisée n’est prise à partir de ces données.</p>
+        <p>Ce site <strong>ne collecte aucune donnée personnelle</strong> pour la bêta : il n’y a ni formulaire, ni compte, ni adresse email demandée. Pour rejoindre la bêta, vous suivez un lien d’invitation vers un <strong>canal WhatsApp</strong>, où nous publions les annonces et la date d’ouverture.</p>
+        <p>Ce canal est fourni par WhatsApp (Meta). Le site ne reçoit ni votre numéro de téléphone, ni votre nom, ni la liste des abonnés : les données traitées lorsque vous rejoignez le canal le sont par Meta, selon sa <a href="https://www.whatsapp.com/legal/channels-privacy-policy" rel="noopener noreferrer">politique de confidentialité des chaînes WhatsApp</a>. Les abonnés d’un canal ne voient pas les numéros des autres abonnés.</p>
+        <p>Aucune décision automatisée n’est prise à partir de ces données.</p>
       </section>
       <section>
-        <h2>Sur quelle base légale ?</h2>
-        <p>Votre <strong>consentement</strong> (article 6.1.a du RGPD), donné en cochant la case du formulaire. Vous pouvez le retirer à tout moment, sans que cela remette en cause ce qui a été fait avant.</p>
+        <h2>Et les adresses email déjà collectées ?</h2>
+        <p>Avant le passage à WhatsApp, le site proposait de laisser son adresse email pour être prévenu de l’ouverture. Ce formulaire a été retiré : plus aucune adresse n’est collectée. Les adresses déjà enregistrées sont conservées jusqu’à leur suppression automatique, et avec elles :</p>
+        <ul>
+          <li>votre <strong>choix</strong> (stage, alternance ou les deux) ;</li>
+          <li>la <strong>date de votre consentement</strong> et le texte que vous avez accepté, pour pouvoir prouver votre accord ;</li>
+          <li>une <strong>empreinte irréversible de votre adresse IP</strong> (l’adresse elle-même n’est pas conservée), qui servait à limiter les inscriptions abusives ;</li>
+          <li>un <strong>identifiant technique de désinscription</strong>, pour que vous puissiez vous retirer en un clic.</li>
+        </ul>
+        <p>Ces données reposent sur votre <strong>consentement</strong> (article 6.1.a du RGPD), que vous pouvez retirer à tout moment, sans que cela remette en cause ce qui a été fait avant.</p>
       </section>
       <section>
         <h2>Combien de temps les conservons-nous ?</h2>
-        <p>Jusqu’à l’envoi de l’email d’ouverture, puis au maximum <V>{L.retention}</V> après votre inscription, sauf si vous créez un compte. Passé ce délai, votre adresse est supprimée. Si vous vous désinscrivez, elle est supprimée immédiatement.</p>
+        <p>Les adresses email déjà collectées sont supprimées automatiquement <V>{L.retention}</V> au plus tard après la date de votre inscription. Si vous vous désinscrivez, votre adresse est supprimée immédiatement. Pour la bêta sur WhatsApp, la durée de conservation de vos données dépend de Meta.</p>
       </section>
       <section>
         <h2>Qui y a accès ?</h2>
         <p>Uniquement l’éditeur et les prestataires techniques qui traitent les données pour son compte (sous-traitants) :</p>
         <ul>
-          <li><strong>Neon, LLC</strong> (groupe Databricks) : hébergement de la base de données ;</li>
+          <li><strong>Neon, LLC</strong> (groupe Databricks) : hébergement de la base de données des adresses email déjà collectées ;</li>
           <li><strong>Vercel Inc.</strong> : hébergement du site ;</li>
-          <li><V>{L.emailProvider}</V>.</li>
+          <li><V>{L.emailProvider}</V> : envoi d’emails aux personnes déjà inscrites par email.</li>
         </ul>
-        <p>Vos données ne sont ni vendues ni cédées à des tiers.</p>
+        <p>Vos données ne sont ni vendues ni cédées à des tiers. Meta (WhatsApp) agit pour son propre compte pour le canal, et non comme notre sous-traitant.</p>
       </section>
       <section>
         <h2>Vos données sortent-elles de l’Union européenne ?</h2>
@@ -51,7 +52,7 @@ export default function Page() {
       </section>
       <section>
         <h2>Quels sont vos droits ?</h2>
-        <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation ou l’opposition à leur traitement, ainsi que leur portabilité. Écrivez à <Mail email={L.email} /> : nous répondons sous un mois. Vous pouvez aussi vous désinscrire à tout moment grâce au lien présent dans chaque email.</p>
+        <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation ou l’opposition à leur traitement, ainsi que leur portabilité. Écrivez à <Mail email={L.email} /> : nous répondons sous un mois. Si vous avez laissé votre email, vous pouvez aussi vous désinscrire grâce au lien présent dans chaque email. Pour quitter le canal WhatsApp, utilisez les réglages de WhatsApp.</p>
         <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez déposer une réclamation auprès de la CNIL : <a href="https://www.cnil.fr/fr/plaintes" rel="noopener noreferrer">cnil.fr/fr/plaintes</a>.</p>
       </section>
       <section>

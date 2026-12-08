@@ -1,4 +1,4 @@
-import SignupForm from "./SignupForm";
+import BetaJoin from "./BetaJoin";
 
 export default function Hero() {
   return (
@@ -13,7 +13,7 @@ export default function Hero() {
           Stage Radar classe les entreprises d’une zone selon leur probabilité de recruter, en explicite les raisons et identifie l’interlocuteur à contacter.
         </h2>
 
-        <div id="inscription" className="scroll-mt-28"><SignupForm /></div>
+        <div id="beta" className="scroll-mt-28"><BetaJoin /></div>
 
         <p className="label on-dark mt-[clamp(3rem,6vw,5rem)] motion-safe:animate-settle [animation-delay:400ms]">Comment ça marche, en 1 minute</p>
 

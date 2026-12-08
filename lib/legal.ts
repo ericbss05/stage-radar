@@ -17,7 +17,7 @@ export const LEGAL = {
   email: "eric.buisson.pro@gmail.com",
   phone: "0668087235",
   vat: "Non applicable, article 293 B du CGI",
-  updatedAt: "7 Décembre 2026",
+  updatedAt: "8 Décembre 2026",
   dbRegion: "Union européenne (Francfort)",
   retention: `${RETENTION_MONTHS} mois`,
   emailProvider: "Resend",
