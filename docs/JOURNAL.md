@@ -3,7 +3,7 @@
 ## Résumé (à mettre à jour à chaque session)
 - Phase en cours : 1 · Marketing (landing)
 - Dernière mise à jour : 2026-12-10
-- Prochaine action : voir « Questions pour moi » de la session du 2026-12-10
+- Prochaine action : trancher les 6 conflits ci-dessous, puis captures visuelles et contrôle des contrastes ; ensuite phase 2 (Clerk)
 - Blocages / décisions attendues de ma part : 6 conflits entre le prompt et le repo réel (section « Conflits prompt / repo »). Aucun n'a été tranché en silence : la valeur actuelle du repo est conservée en attendant.
 
 ## Feuille de route
@@ -86,14 +86,47 @@ Le prompt demande de s'arrêter sur ces points ; je garde le comportement actuel
 6. **`components/ui/` (shadcn)** : aucune primitive n'existe ; shadcn n'est pas installé. Je ne crée pas de dossier vide. Il sera créé en phase 2/3 quand un écran en a besoin (`shadcn init` ajoute `clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-react`).
 
 ### Journal des sessions
-(voir plus bas, rempli au fil de la session)
+#### 2026-12-10 · Audit, route groups, tri des composants, qualité de base
+- Fait :
+  - Audit écrit (ci-dessus). Branche `phase-1-marketing`.
+  - `app/` en route groups : `(marketing)` (layout : lien d'évitement, JSON-LD, GlassPointer, Banner, Header, Footer), `(legal)` (mentions, confidentialité, désinscription ; URL inchangées), `(auth)` (`/connexion`, `/inscription`), `(onboarding)` (`/onboarding`), `(app)` (`/radar`, `/profil`), plus `not-found.tsx` et `error.tsx`. Les coquilles affichent un titre et « En construction · phase N », sont en `noindex`, sans logique.
+  - `components/` : `marketing/` (Banner, BetaJoin, Contact, Footer, GlassPointer, Header, Hero, JsonLd, LegalShell, LegalValue, LegalMail, WhatsAppIcon) et `shared/` (Brand, UnderConstruction). Exports nommés, imports `@/`, un composant par fichier (LegalShell éclaté en 3). `lib/site.ts` et `lib/legal.ts` déplacés dans `lib/constants/`.
+  - Landing : le `<h2>` du sous-titre (qui précédait le h2 de « Contact » sans être une section) est devenu un `<p>` de même style ; lien « Aller au contenu » ; métadonnées en `noindex` + `robots.txt` « Disallow: / » tant que `SITE_INDEXABLE` n'est pas `true`.
+  - `.env.example` complété (SITE_INDEXABLE + variables des phases 2, 7, 10, vides).
+- Supprimé : dépendance `zod` (aucun import) ; `public/linkedin-in.png` (non référencé) et sa règle de cache dans `next.config.ts` ; copie de l'icône WhatsApp dans `BetaJoin` (remplacée par `WhatsAppIcon`, identifiant de dégradé désormais unique via `useId`).
+- Dépendances ajoutées : aucune.
+- Décisions prises (et pourquoi) :
+  - `(legal)` frère de `(marketing)` : évite le doublon d'en-tête/pied (conflit 3).
+  - Boutons bêta laissés sur WhatsApp, aucun bouton « Se connecter » ajouté (conflit 2).
+  - Pas de `components/ui/` ni `lib/utils.ts` : rien n'en a besoin tant que shadcn n'est pas installé (conflit 6).
+  - `WhatsAppIcon` classé dans `marketing/` : seul le marketing l'utilise (règle 3).
+- Fichiers principaux touchés : `app/**` (route groups), `components/marketing/*`, `components/shared/*`, `lib/constants/*`, `.env.example`, `next.config.ts`, `package.json`.
+- Vérifications :
+  - `npx tsc --noEmit` : OK.
+  - `npm run build` : OK, 15 pages.
+  - `npm run lint` : **KO, script inexistant** (eslint non installé, conflit 5).
+  - Parcours via `next start` (curl) : `/`, `/connexion`, `/inscription`, `/onboarding`, `/radar`, `/profil`, `/mentions-legales`, `/politique-de-confidentialite`, `/desinscription` = 200 ; URL inconnue = 404 ; `robots.txt` = `Disallow: /`.
+  - Comparaison HTML avant/après de `/` : seules différences = noindex, lien d'évitement, h2→p, icône WhatsApp (attributs width/height → classe `size-5`), pastille du pied dans un `<span>`. Pages légales : le JSON-LD n'y figure plus (il est dans le layout marketing).
+  - **Non vérifié** : rendu visuel (aucune capture 1440/390, clair/sombre : pas de navigateur piloté dans cette session), console navigateur, contrastes AA, sous-titres de la vidéo (aucune piste `<track>` : à traiter), `next/image` (aucune image dans la landing hors poster de vidéo), thème sombre (n'existe pas dans le repo).
+- Reste à faire : captures et contrôle visuel ; contrastes AA (texte `white/55` sur fond sombre, `ink-soft` sur `panel`) ; sous-titres de la vidéo ; tokens (couleurs `slate-*`/`amber-*` de `LegalShell`, `#fff` en dur dans `globals.css`) ; mettre à jour le README (reste des anciens chemins) ; `sitemap.ts` liste encore les pages légales alors que le site est en noindex.
+- Questions pour moi : les 6 conflits ci-dessus. Aussi : veux-tu que `/desinscription` reste dans `(legal)` ?
+
 
 ### Critères de fin de phase
-- [ ] Route groups en place, URL `/` inchangée
-- [ ] Composants triés (ui / shared / marketing), code mort supprimé
-- [ ] Landing visuellement identique, métadonnées et accessibilité vérifiées
-- [ ] lint, tsc, build sans erreur
-- [ ] `.env.example` créé, services à brancher listés
+- [x] Route groups en place, URL `/` inchangée (build + curl 200 sur `/` et les autres routes ; `(legal)` placé en frère de `(marketing)`, voir conflit 3)
+- [ ] Composants triés (ui / shared / marketing), code mort supprimé : marketing/ et shared/ faits, code mort supprimé ; `ui/` non créé (conflit 6)
+- [ ] Landing visuellement identique, métadonnées et accessibilité vérifiées : HTML comparé, métadonnées vérifiées ; rendu visuel et contrastes non vérifiés
+- [ ] lint, tsc, build sans erreur : tsc OK, build OK, lint absent (conflit 5)
+- [x] `.env.example` créé, services à brancher listés (voir `.env.example`, bas de fichier)
+
+## À brancher (listés, rien n'est branché)
+| Service | Phase | Variables |
+|---|---|---|
+| Clerk | 2 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` |
+| Inngest | 7 | `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY` |
+| Sentry | 10 | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN` |
+| PostHog | 10 | `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` |
+| Neon + Drizzle | déjà en place (waitlist) | `DATABASE_URL`, `DATABASE_URL_UNPOOLED` |
 
 ## Phase 2 · Authentification (Clerk)
 (à remplir)

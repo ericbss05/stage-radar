@@ -8,6 +8,12 @@ export const SITE = {
 } as const;
 
 /**
+ * Le site est indexable seulement si SITE_INDEXABLE=true (à activer au lancement public de la bêta).
+ * Sinon : balise robots « noindex » et robots.txt qui interdit tout.
+ */
+export const SITE_INDEXABLE = process.env.SITE_INDEXABLE === "true";
+
+/**
  * Lien d'invitation du canal WhatsApp de la bêta (WHATSAPP_CHANNEL_URL).
  * Vide ou absent : les boutons s'affichent désactivés (ou sont masqués), le build ne casse pas.
  */

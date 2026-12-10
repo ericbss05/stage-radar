@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { SITE } from "@/lib/constants/site";
+import { SITE, SITE_INDEXABLE } from "@/lib/constants/site";
 import "./globals.css";
 
 // Police auto-hébergée par Next : aucune requête vers Google côté visiteur (RGPD).
@@ -25,7 +25,9 @@ export const metadata: Metadata = {
     description: SITE.description,
   },
   twitter: { card: "summary_large_image", title: SITE.name, description: SITE.description },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  robots: SITE_INDEXABLE
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
+    : { index: false, follow: false },
   formatDetection: { telephone: false, email: false, address: false },
 };
 

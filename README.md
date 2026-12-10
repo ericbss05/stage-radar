@@ -27,9 +27,9 @@ Sur Vercel, ajoute les mêmes variables dans **Settings > Environment Variables*
 
 ## Ce qui est en place
 
-**Inscription à la bêta : canal WhatsApp** (`components/BetaJoin.tsx`, `components/Banner.tsx`, `components/Header.tsx`)
+**Inscription à la bêta : canal WhatsApp** (`components/marketing/BetaJoin.tsx`, `Banner.tsx`, `Header.tsx`)
 - Le hero, la bannière et l'en-tête pointent vers le lien d'invitation du canal (`target="_blank" rel="noopener noreferrer"`). Le site ne collecte aucune donnée pour la bêta et ne reçoit pas les numéros.
-- Le lien vient de la variable **`WHATSAPP_CHANNEL_URL`** (lue dans `lib/site.ts`, export `WHATSAPP_CHANNEL_URL`). Elle est intégrée au build : après l'avoir changée sur Vercel, redéploie.
+- Le lien vient de la variable **`WHATSAPP_CHANNEL_URL`** (lue dans `lib/constants/site.ts`, export `WHATSAPP_CHANNEL_URL`). Elle est intégrée au build : après l'avoir changée sur Vercel, redéploie.
 - **Si la variable est absente ou vide**, le build ne casse pas : le bouton du hero s'affiche désactivé (« Le canal WhatsApp ouvre bientôt. »), et le bouton de l'en-tête ainsi que le lien de la bannière sont masqués. Pense donc à la renseigner en production.
 
 **Table `waitlist` : conservée, en lecture seule côté site**
@@ -44,11 +44,11 @@ Sur Vercel, ajoute les mêmes variables dans **Settings > Environment Variables*
 - Image de partage et favicon générés (`opengraph-image.tsx`, `icon.tsx`).
 - Police Inter auto-hébergée par `next/font` (aucune requête vers Google), logos via `next/image`, vidéo en `preload="none"` avec poster, cache long sur les fichiers statiques, en-têtes de sécurité (`next.config.ts`).
 
-**Contenu** : volontairement minimal pour un projet qui démarre : un hero avec le bouton vers le canal WhatsApp, la vidéo, un contact LinkedIn, et les pages légales (`/mentions-legales`, `/politique-de-confidentialite`). Textes dans `components/Hero.tsx`, nom et description dans `lib/site.ts`.
+**Contenu** : volontairement minimal pour un projet qui démarre : un hero avec le bouton vers le canal WhatsApp, la vidéo, un contact LinkedIn, et les pages légales (`/mentions-legales`, `/politique-de-confidentialite`). Textes dans `components/marketing/Hero.tsx`, nom et description dans `lib/constants/site.ts`.
 
 ## Purge automatique
 
-Un cron Vercel (`vercel.json`) appelle `GET /api/cron/purge` chaque dimanche à 03h00 UTC (compatible plan Hobby). Il supprime les inscrits (emails collectés avant le passage à WhatsApp) dont le consentement a plus de `RETENTION_MONTHS` mois (12, défini dans `lib/legal.ts`), comme promis dans la politique de confidentialité.
+Un cron Vercel (`vercel.json`) appelle `GET /api/cron/purge` chaque dimanche à 03h00 UTC (compatible plan Hobby). Il supprime les inscrits (emails collectés avant le passage à WhatsApp) dont le consentement a plus de `RETENTION_MONTHS` mois (12, défini dans `lib/constants/legal.ts`), comme promis dans la politique de confidentialité.
 
 **Configuration**
 1. Génère un secret : `openssl rand -hex 32`.
@@ -66,8 +66,8 @@ Sans l'en-tête, la réponse est 401.
 
 ## À faire avant de lancer pour de vrai
 
-- **Pages légales : remplis `lib/legal.ts` une seule fois** (nom, SIREN, adresse, email, téléphone, TVA, région Neon, durée de conservation, prestataire d'emails, encore cité pour les inscrits existants). Les champs encore entre crochets s'affichent en jaune sur les pages. Fais relire par un juriste.
-- Remplace `LINKEDIN_URL` dans `lib/site.ts` par ton vrai lien LinkedIn.
+- **Pages légales : remplis `lib/constants/legal.ts` une seule fois** (nom, SIREN, adresse, email, téléphone, TVA, région Neon, durée de conservation, prestataire d'emails, encore cité pour les inscrits existants). Les champs encore entre crochets s'affichent en jaune sur les pages. Fais relire par un juriste.
+- Remplace `LINKEDIN_URL` dans `lib/constants/site.ts` par ton vrai lien LinkedIn.
 - Renseigne `WHATSAPP_CHANNEL_URL` dans `.env.local` et dans Vercel, puis teste le bouton.
 - La vidéo montre le logo de France Travail : vérifie leurs conditions d'usage avant la mise en ligne publique, ou retire cette scène.
 - Remplace `public/stage-radar-vsl.mp4` si tu refais la vidéo (musique synthétisée, à remplacer par une piste libre de droits si tu préfères).

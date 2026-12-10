@@ -9,9 +9,9 @@ export function Hero() {
         <h1 className="display mx-auto max-w-[24ch] motion-safe:animate-settle [animation-delay:60ms]">
           Toutes les offres de stage ne sont pas publiées. Trouve où ça recrute près de toi.
         </h1>
-        <h2 className="lede on-dark mx-auto mt-7 max-w-[52ch] motion-safe:animate-settle [animation-delay:160ms]">
+        <p className="lede on-dark mx-auto mt-7 max-w-[52ch] motion-safe:animate-settle [animation-delay:160ms]">
           Stage Radar classe les entreprises d’une zone selon leur probabilité de recruter, en explicite les raisons et identifie l’interlocuteur à contacter.
-        </h2>
+        </p>
 
         <div id="beta" className="scroll-mt-28"><BetaJoin /></div>
 

@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
       },
       {
         // La vidéo ne change presque jamais : cache long.
-        source: "/(stage-radar-vsl.mp4|poster.jpg|linkedin-in.png)",
+        source: "/(stage-radar-vsl.mp4|poster.jpg)",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
