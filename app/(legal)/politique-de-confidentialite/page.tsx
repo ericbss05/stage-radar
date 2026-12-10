@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import LegalShell, { Mail, V } from "@/components/LegalShell";
-import { LEGAL as L } from "@/lib/legal";
+import { LegalMail } from "@/components/marketing/LegalMail";
+import { LegalShell } from "@/components/marketing/LegalShell";
+import { LegalValue } from "@/components/marketing/LegalValue";
+import { LEGAL as L } from "@/lib/constants/legal";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
@@ -13,7 +15,7 @@ export default function Page() {
     <LegalShell title="Politique de confidentialité" updatedAt={L.updatedAt} other={{ href: "/mentions-legales", label: "Mentions légales" }}>
       <section>
         <h2>Qui est responsable de vos données ?</h2>
-        <p><V>{L.name}</V>, entrepreneur individuel (EI), SIREN <V>{L.siren}</V>, <V>{L.address}</V>. Contact pour toute question sur vos données : <Mail email={L.email} />.</p>
+        <p><LegalValue>{L.name}</LegalValue>, entrepreneur individuel (EI), SIREN <LegalValue>{L.siren}</LegalValue>, <LegalValue>{L.address}</LegalValue>. Contact pour toute question sur vos données : <LegalMail email={L.email} />.</p>
       </section>
       <section>
         <h2>Quelles données collectons-nous, et pourquoi ?</h2>
@@ -34,7 +36,7 @@ export default function Page() {
       </section>
       <section>
         <h2>Combien de temps les conservons-nous ?</h2>
-        <p>Les adresses email déjà collectées sont supprimées automatiquement <V>{L.retention}</V> au plus tard après la date de votre inscription. Si vous vous désinscrivez, votre adresse est supprimée immédiatement. Pour la bêta sur WhatsApp, la durée de conservation de vos données dépend de Meta.</p>
+        <p>Les adresses email déjà collectées sont supprimées automatiquement <LegalValue>{L.retention}</LegalValue> au plus tard après la date de votre inscription. Si vous vous désinscrivez, votre adresse est supprimée immédiatement. Pour la bêta sur WhatsApp, la durée de conservation de vos données dépend de Meta.</p>
       </section>
       <section>
         <h2>Qui y a accès ?</h2>
@@ -42,17 +44,17 @@ export default function Page() {
         <ul>
           <li><strong>Neon, LLC</strong> (groupe Databricks) : hébergement de la base de données des adresses email déjà collectées ;</li>
           <li><strong>Vercel Inc.</strong> : hébergement du site ;</li>
-          <li><V>{L.emailProvider}</V> : envoi d’emails aux personnes déjà inscrites par email.</li>
+          <li><LegalValue>{L.emailProvider}</LegalValue> : envoi d’emails aux personnes déjà inscrites par email.</li>
         </ul>
         <p>Vos données ne sont ni vendues ni cédées à des tiers. Meta (WhatsApp) agit pour son propre compte pour le canal, et non comme notre sous-traitant.</p>
       </section>
       <section>
         <h2>Vos données sortent-elles de l’Union européenne ?</h2>
-        <p>La base de données est hébergée en <V>{L.dbRegion}</V>. Vercel est une société américaine : certaines opérations techniques peuvent donc impliquer un transfert hors de l’Union européenne, encadré par <V>{L.transferSafeguard}</V>.</p>
+        <p>La base de données est hébergée en <LegalValue>{L.dbRegion}</LegalValue>. Vercel est une société américaine : certaines opérations techniques peuvent donc impliquer un transfert hors de l’Union européenne, encadré par <LegalValue>{L.transferSafeguard}</LegalValue>.</p>
       </section>
       <section>
         <h2>Quels sont vos droits ?</h2>
-        <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation ou l’opposition à leur traitement, ainsi que leur portabilité. Écrivez à <Mail email={L.email} /> : nous répondons sous un mois. Si vous avez laissé votre email, vous pouvez aussi vous désinscrire grâce au lien présent dans chaque email. Pour quitter le canal WhatsApp, utilisez les réglages de WhatsApp.</p>
+        <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation ou l’opposition à leur traitement, ainsi que leur portabilité. Écrivez à <LegalMail email={L.email} /> : nous répondons sous un mois. Si vous avez laissé votre email, vous pouvez aussi vous désinscrire grâce au lien présent dans chaque email. Pour quitter le canal WhatsApp, utilisez les réglages de WhatsApp.</p>
         <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez déposer une réclamation auprès de la CNIL : <a href="https://www.cnil.fr/fr/plaintes" rel="noopener noreferrer">cnil.fr/fr/plaintes</a>.</p>
       </section>
       <section>

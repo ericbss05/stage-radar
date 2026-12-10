@@ -1,7 +1,7 @@
-import { SITE } from "@/lib/site";
+import { SITE } from "@/lib/constants/site";
 
 /** Données structurées (schema.org) pour les moteurs de recherche. */
-export default function JsonLd() {
+export function JsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@graph": [

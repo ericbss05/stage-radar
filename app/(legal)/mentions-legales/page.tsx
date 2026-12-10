@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LegalShell, { Mail, V } from "@/components/LegalShell";
-import { LEGAL as L } from "@/lib/legal";
+import { LegalMail } from "@/components/marketing/LegalMail";
+import { LegalShell } from "@/components/marketing/LegalShell";
+import { LegalValue } from "@/components/marketing/LegalValue";
+import { LEGAL as L } from "@/lib/constants/legal";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -15,18 +17,18 @@ export default function Page() {
       <section>
         <h2>Éditeur du site</h2>
         <dl>
-          <dt>Nom</dt><dd><V>{L.name}</V>, entrepreneur individuel (EI)</dd>
+          <dt>Nom</dt><dd><LegalValue>{L.name}</LegalValue>, entrepreneur individuel (EI)</dd>
           <dt>Nom commercial</dt><dd>Stage Radar</dd>
-          <dt>SIREN</dt><dd><V>{L.siren}</V></dd>
-          <dt>Adresse</dt><dd><V>{L.address}</V></dd>
-          <dt>Email</dt><dd><Mail email={L.email} /></dd>
-          <dt>Téléphone</dt><dd><V>{L.phone}</V></dd>
-          <dt>TVA intracommunautaire</dt><dd><V>{L.vat}</V></dd>
+          <dt>SIREN</dt><dd><LegalValue>{L.siren}</LegalValue></dd>
+          <dt>Adresse</dt><dd><LegalValue>{L.address}</LegalValue></dd>
+          <dt>Email</dt><dd><LegalMail email={L.email} /></dd>
+          <dt>Téléphone</dt><dd><LegalValue>{L.phone}</LegalValue></dd>
+          <dt>TVA intracommunautaire</dt><dd><LegalValue>{L.vat}</LegalValue></dd>
         </dl>
       </section>
       <section>
         <h2>Directeur de la publication</h2>
-        <p><V>{L.name}</V>, en qualité d’éditeur du site.</p>
+        <p><LegalValue>{L.name}</LegalValue>, en qualité d’éditeur du site.</p>
       </section>
       <section>
         <h2>Hébergement</h2>
@@ -34,7 +36,7 @@ export default function Page() {
           <dt>Site web</dt>
           <dd>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis Site : <a href="https://vercel.com" rel="noopener noreferrer">vercel.com</a>.</dd>
           <dt>Base de données</dt>
-          <dd>Neon, LLC (groupe Databricks). Région d’hébergement : <V>{L.dbRegion}</V>. Site : <a href="https://neon.tech" rel="noopener noreferrer">neon.tech</a>.</dd>
+          <dd>Neon, LLC (groupe Databricks). Région d’hébergement : <LegalValue>{L.dbRegion}</LegalValue>. Site : <a href="https://neon.tech" rel="noopener noreferrer">neon.tech</a>.</dd>
         </dl>
       </section>
       <section>
@@ -48,7 +50,7 @@ export default function Page() {
       </section>
       <section>
         <h2>Contact</h2>
-        <p>Pour toute question ou signalement, écrivez à <Mail email={L.email} />.</p>
+        <p>Pour toute question ou signalement, écrivez à <LegalMail email={L.email} />.</p>
       </section>
     </LegalShell>
   );

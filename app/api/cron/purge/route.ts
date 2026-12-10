@@ -1,7 +1,7 @@
 import { lt } from "drizzle-orm";
 import { getDb } from "@/db";
 import { waitlist } from "@/db/schema";
-import { RETENTION_MONTHS } from "@/lib/legal";
+import { RETENTION_MONTHS } from "@/lib/constants/legal";
 
 // Pas de cache : la purge doit s'exécuter à chaque appel.
 export const dynamic = "force-dynamic";

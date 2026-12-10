@@ -1,9 +1,9 @@
-import { WHATSAPP_CHANNEL_URL } from "@/lib/site";
+import { WHATSAPP_CHANNEL_URL } from "@/lib/constants/site";
 
 const rowClass =
   "mx-auto flex min-h-12 max-w-[1100px] flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink sm:text-[1.0625rem]";
 
-export default function Banner() {
+export function Banner() {
   const content = (
     <>
       <span className="relative flex size-2.5 shrink-0" aria-hidden="true">

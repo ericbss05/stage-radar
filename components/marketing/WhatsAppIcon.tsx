@@ -1,4 +1,8 @@
-export default function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
+import { useId } from "react";
+
+export function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
+  // Identifiant unique : l'icône apparaît plusieurs fois sur la page.
+  const gradientId = `wa-icon-gradient-${useId().replace(/:/g, "")}`;
   return (
     <svg
       className={className}
@@ -15,7 +19,7 @@ export default function WhatsAppIcon({ className = "size-5" }: { className?: str
       />
       <path
         d="M28 16C28 22.6274 22.6274 28 16 28C13.4722 28 11.1269 27.2184 9.19266 25.8837L5.09091 26.9091L6.16576 22.8784C4.80092 20.9307 4 18.5589 4 16C4 9.37258 9.37258 4 16 4C22.6274 4 28 9.37258 28 16Z"
-        fill="url(#wa-icon-gradient)"
+        fill={`url(#${gradientId})`}
       />
       <path
         fillRule="evenodd"
@@ -29,7 +33,7 @@ export default function WhatsAppIcon({ className = "size-5" }: { className?: str
       />
       <defs>
         <linearGradient
-          id="wa-icon-gradient"
+          id={gradientId}
           x1="26.5"
           y1="7"
           x2="4"

@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import GlassPointer from "@/components/GlassPointer";
-import JsonLd from "@/components/JsonLd";
-import { SITE } from "@/lib/site";
+import { SITE } from "@/lib/constants/site";
 import "./globals.css";
 
 // Police auto-hébergée par Next : aucune requête vers Google côté visiteur (RGPD).
@@ -42,8 +40,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className={inter.variable}>
       <body>
-        <JsonLd />
-        <GlassPointer />
         {children}
       </body>
     </html>

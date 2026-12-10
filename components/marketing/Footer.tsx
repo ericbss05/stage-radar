@@ -1,12 +1,12 @@
 import Link from "next/link";
+import { Brand } from "@/components/shared/Brand";
 
-export default function Footer() {
+export function Footer() {
   return (
     <footer className="frame">
       <div className="pad flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <p className="flex items-center gap-2.5 font-semibold tracking-[-0.02em]">
-          <span className="size-2 rounded-full bg-orange-500" aria-hidden="true" />
-          Stage Radar
+          <Brand />
         </p>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]" aria-label="Informations légales">
           <Link className="hover:underline" href="/mentions-legales">Mentions légales</Link>

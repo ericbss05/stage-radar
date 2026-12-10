@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /** Reflet du pointeur sur les surfaces en verre. */
-export default function GlassPointer() {
+export function GlassPointer() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const onMove = (e: PointerEvent) => {

@@ -1,7 +1,7 @@
-import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { WHATSAPP_CONTACT_URL } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/marketing/WhatsAppIcon";
+import { WHATSAPP_CONTACT_URL } from "@/lib/constants/site";
 
-export default function Contact() {
+export function Contact() {
   return (
     <section className="frame" id="contact" aria-labelledby="contact-title">
       <div className="pad flex flex-col items-start justify-between gap-5 py-12 md:flex-row md:items-center">

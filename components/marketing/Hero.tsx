@@ -1,6 +1,6 @@
-import BetaJoin from "./BetaJoin";
+import { BetaJoin } from "@/components/marketing/BetaJoin";
 
-export default function Hero() {
+export function Hero() {
   return (
     <section className="hero">
       <div className="grain" aria-hidden="true" />
