@@ -1,0 +1,133 @@
+# Journal d'avancement · Stage Radar
+
+## Résumé (à mettre à jour à chaque session)
+- Phase en cours : 1 · Marketing (landing)
+- Dernière mise à jour : 2026-12-10
+- Prochaine action : voir « Questions pour moi » de la session du 2026-12-10
+- Blocages / décisions attendues de ma part : 6 conflits entre le prompt et le repo réel (section « Conflits prompt / repo »). Aucun n'a été tranché en silence : la valeur actuelle du repo est conservée en attendant.
+
+## Feuille de route
+| # | Phase | Statut |
+|---|-------|--------|
+| 1 | Marketing (landing) | en cours |
+| 2 | Authentification (Clerk) : connexion, inscription, protection des routes (app) | à faire |
+| 3 | Onboarding (5 étapes, données fictives puis réelles) | à faire |
+| 4 | Coque de l'app + Radar (swipe, sélection, fiche) sur données fictives | à faire |
+| 5 | Profil, CV, paramètres, envoi de candidature (UI) | à faire |
+| 6 | Base de données (Neon + Drizzle), schéma, persistance | à faire |
+| 7 | Pipeline de données (Inngest) : entreprises, site web, décideur | à faire |
+| 8 | Envoi des emails (domaine, SPF/DKIM, désinscription, liste de suppression) | à faire |
+| 9 | Juridique et RGPD : textes, registre, durées de conservation, suppression de compte | à faire |
+| 10 | Observabilité et lancement (Sentry, PostHog, tests, déploiement) | à faire |
+
+Statuts possibles : à faire · en cours · bloqué · terminé.
+
+## Phase 1 · Marketing (landing)
+
+### Audit initial
+État constaté le 2026-12-10 sur `main` (commit `1636548`), avant toute modification.
+
+**Pages et routes**
+- `/` (`app/page.tsx`) : landing = Banner + Header + Hero (vidéo) + Contact + Footer.
+- `/mentions-legales`, `/politique-de-confidentialite` : pages légales **réelles**, remplies depuis `lib/legal.ts` (certains champs encore entre crochets).
+- `/desinscription` : page + Server Action `unsubscribe` (`app/actions.ts`) pour les emails déjà collectés dans la table `waitlist`.
+- `/api/cron/purge` : purge hebdomadaire (cron Vercel, `vercel.json`) des inscrits de plus de 12 mois.
+- Fichiers de métadonnées : `icon.tsx`, `opengraph-image.tsx`, `manifest.ts`, `robots.ts`, `sitemap.ts`.
+- Absents : `not-found.tsx`, `error.tsx`, `/connexion`, `/inscription`, `/onboarding`, `/radar`, `/profil`.
+
+**Composants (`components/`, 10 fichiers, tous à plat) et qui les importe**
+| Composant | Importé par | Remarque |
+|---|---|---|
+| Banner, Header, Hero, Contact, Footer | `app/page.tsx` | landing |
+| BetaJoin | Hero (import relatif `./BetaJoin`) | contient une **copie** de l'icône WhatsApp |
+| WhatsAppIcon | Contact | doublon de l'icône dans BetaJoin ; `id="wa-icon-gradient"` dupliqué dans la page |
+| GlassPointer (`"use client"`) | `app/layout.tsx` | utile seulement si `.glass*` présent (landing) |
+| JsonLd | `app/layout.tsx` | |
+| LegalShell (exporte aussi `V`, `Mail`) | pages légales | 3 composants dans un fichier, export default |
+- Aucun `components/ui`, aucun shadcn/ui, aucun `lib/utils.ts` (`cn()`), aucun `hooks/`.
+
+**Styles, polices, tokens**
+- Tailwind 4 (`@import "tailwindcss"` + `@theme` dans `app/globals.css`, 214 lignes). Pas de `tailwind.config`.
+- Police Inter via `next/font/google` (auto-hébergée, OK).
+- Tokens présents : `paper`, `ink`, `ink-soft`, `panel`, `win`, `orange-100/300/500/700`, rayons, ombres « relief ». **Pas de thème sombre** (pas de classe `dark`, pas de `sr-theme`), `colorScheme: "light"`.
+- Couleurs en dur : nombreuses (`#fff`, `rgb(...)` dans `globals.css`, `slate-*`/`amber-*` dans `LegalShell`, fills de l'icône WhatsApp qui sont des couleurs de marque).
+
+**Dépendances (`package.json`)**
+- Utilisées : next, react, react-dom, tailwindcss, @tailwindcss/postcss, typescript, @types/*, drizzle-orm, @neondatabase/serverless, drizzle-kit, dotenv (`drizzle.config.ts`).
+- **Inutilisée : `zod`** (aucun import ; le README le dit déjà).
+- **Absentes** : eslint (donc pas de script `lint`), shadcn/ui et ses dépendances, Clerk, Inngest, Sentry, PostHog.
+
+**Autres**
+- `public/linkedin-in.png` : non référencé dans le code (seulement dans une règle de cache de `next.config.ts`).
+- Base : `db/schema.ts` (table `waitlist`), `db/index.ts` (connexion paresseuse Neon).
+- `.env.example` existe déjà (valeurs d'exemple, pas de secret). `.env.local` est ignoré par git.
+- Dossier `scripts/` vide. Pas de dossier `drizzle/` (migrations non générées).
+- Référence de départ : `npx tsc --noEmit` OK ; `npm run build` OK (12 pages).
+- **`docs/maquette-vite/` n'existe pas dans le repo** (ni sur disque, ni dans git). Non vérifié : tout ce qui dépend de la maquette.
+
+### Conflits prompt / repo (à trancher)
+Le prompt demande de s'arrêter sur ces points ; je garde le comportement actuel du repo en attendant.
+
+1. **Maquette absente** (`docs/maquette-vite/`). Impossible de s'y référer pour le thème sombre, les tokens, les écrans.
+   - Option A : tu ajoutes le dossier au repo ; je reprends ensuite (recommandé, rien d'urgent en phase 1).
+   - Option B : on continue sans maquette ; les tokens restent ceux de `globals.css`.
+2. **Boutons « Rejoindre la bêta »** : le prompt demande `/inscription` ; le repo envoie vers le **canal WhatsApp** (choix récent, commit `061a16e`, sans collecte de données par le site). Il n'y a pas de bouton « Se connecter ».
+   - Option A : garder WhatsApp pendant la bêta, activer `/inscription` en phase 2 quand Clerk existe (recommandé : `/inscription` n'est qu'une coquille, un visiteur y arriverait sur une page vide).
+   - Option B : pointer vers la coquille maintenant.
+3. **Pages légales** : le prompt demande des pages vides dans `(marketing)/(legal)` ; le repo a de vraies pages avec leur propre en-tête/pied (`LegalShell`). Les mettre dans le layout marketing doublerait en-tête et pied. Les pages « conditions » n'existent pas.
+   - Option A : groupe `(legal)` frère de `(marketing)`, contenu et URL inchangés, pas de page « conditions » vide (recommandé, fait).
+   - Option B : les imbriquer dans `(marketing)` et refaire `LegalShell` (changement visuel).
+4. **« Ne branche pas Drizzle »** : Neon, Drizzle, `waitlist`, cron de purge et désinscription sont déjà en place et servent à des données réelles (RGPD : conservation 12 mois). Je ne touche pas à ce code, je le déplace seulement si nécessaire.
+   - Option A : conserver tel quel jusqu'à la phase 6 (recommandé).
+   - Option B : le retirer maintenant (risque : perte de la purge et de la désinscription alors que des emails existent peut-être).
+5. **`npm run lint` impossible** : eslint n'est pas installé, pas de script. Je n'ajoute pas de dépendance sans ton accord.
+   - Option A : ajouter `eslint` + `eslint-config-next` (devDependencies, ~ 40 Mo installés, 0 octet côté visiteur) (recommandé).
+   - Option B : se contenter de `tsc` et `build`.
+6. **`components/ui/` (shadcn)** : aucune primitive n'existe ; shadcn n'est pas installé. Je ne crée pas de dossier vide. Il sera créé en phase 2/3 quand un écran en a besoin (`shadcn init` ajoute `clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-react`).
+
+### Journal des sessions
+(voir plus bas, rempli au fil de la session)
+
+### Critères de fin de phase
+- [ ] Route groups en place, URL `/` inchangée
+- [ ] Composants triés (ui / shared / marketing), code mort supprimé
+- [ ] Landing visuellement identique, métadonnées et accessibilité vérifiées
+- [ ] lint, tsc, build sans erreur
+- [ ] `.env.example` créé, services à brancher listés
+
+## Phase 2 · Authentification (Clerk)
+(à remplir)
+
+## Phase 3 · Onboarding
+(à remplir)
+
+## Phase 4 · Coque de l'app + Radar
+(à remplir)
+
+## Phase 5 · Profil, CV, paramètres, envoi
+(à remplir)
+
+## Phase 6 · Base de données
+(à remplir)
+
+## Phase 7 · Pipeline de données
+(à remplir)
+
+## Phase 8 · Envoi des emails
+(à remplir)
+
+## Phase 9 · Juridique et RGPD
+(à remplir)
+
+## Phase 10 · Observabilité et lancement
+(à remplir)
+
+## Décisions d'architecture (ADR courtes)
+- 2026-12-10 · Route groups `(marketing)`, `(legal)`, `(auth)`, `(onboarding)`, `(app)` · séparer les layouts sans changer les URL · alternative écartée : tout imbriquer dans `(marketing)` (doublon d'en-tête sur les pages légales).
+
+## Points juridiques et éthiques ouverts
+- Table `waitlist` : emails collectés avant le passage à WhatsApp. Conservation 12 mois et purge hebdomadaire en place (`/api/cron/purge`) ; à garder tant que la table n'est pas vide. Non vérifié : l'existence réelle de lignes en production.
+- Pages légales : champs encore entre crochets dans `lib/legal.ts` (nom, SIREN, adresse…) ; textes à faire relire par un juriste avant ouverture publique.
+- Vidéo de la landing : montre le logo de France Travail ; conditions d'usage non vérifiées (déjà noté dans le README). Alternative : retirer la scène ou utiliser une maquette neutre.
+- Lien WhatsApp de contact en dur dans `lib/site.ts` (`WHATSAPP_CONTACT_URL`, un numéro de téléphone dans le code source public) : à déplacer en variable d'environnement ou à confirmer comme public.
+- Prospection B2B par email (phases 7-8) : à instruire (base légale, opposition, source des adresses) ; préférer des sources officielles (API Insee/Sirene, API France Travail) au scraping.
