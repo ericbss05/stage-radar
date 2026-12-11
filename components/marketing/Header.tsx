@@ -1,5 +1,5 @@
 import { Brand } from "@/components/shared/Brand";
-import { WHATSAPP_CHANNEL_URL } from "@/lib/constants/site";
+import Link from "next/link";
 
 export function Header() {
   return (
@@ -8,17 +8,10 @@ export function Header() {
         <a className="flex items-center gap-2.5 font-semibold tracking-[-0.02em]" href="#top">
           <Brand />
         </a>
-        {WHATSAPP_CHANNEL_URL && (
-          <a
-            className="btn btn-white btn-sm"
-            href={WHATSAPP_CHANNEL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Rejoindre la bêta sur le canal WhatsApp (s’ouvre dans un nouvel onglet)"
-          >
-            Rejoindre la bêta
-          </a>
-        )}
+        <nav aria-label="Compte" className="flex items-center gap-1.5">
+          <Link className="btn btn-ghost btn-sm" href="/connexion">Se connecter</Link>
+          <Link className="btn btn-white btn-sm" href="/inscription">Rejoindre la bêta</Link>
+        </nav>
       </div>
     </header>
   );

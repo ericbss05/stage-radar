@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
+import { frFR } from "@clerk/localizations";
 import { Inter } from "next/font/google";
 import { SITE, SITE_INDEXABLE } from "@/lib/constants/site";
 import "./globals.css";
@@ -40,10 +42,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={inter.variable}>
-      <body>
-        {children}
-      </body>
-    </html>
+    <ClerkProvider localization={frFR} afterSignOutUrl="/connexion">
+      <html lang="fr" className={inter.variable}>
+        <body>
+          {children}
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

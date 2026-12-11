@@ -1,6 +1,9 @@
-import { UnderConstruction } from "@/components/shared/UnderConstruction";
+import type { Metadata } from "next";
+import { SignIn } from "@clerk/nextjs";
+import { clerkAppearance } from "@/lib/auth/clerk-appearance";
 
-// À brancher sur Clerk en phase 2 (route « catch-all » prévue pour ses sous-étapes).
+export const metadata: Metadata = { title: "Connexion" };
+
 export default function Page() {
-  return <UnderConstruction title="Connexion" phase={2} />;
+  return <SignIn appearance={clerkAppearance} />;
 }
