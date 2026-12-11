@@ -5,7 +5,7 @@ import { users } from "./users";
 
 /**
  * Métadonnées du CV. Le fichier n'est PAS en base : `storageKey` pointe vers le fichier chiffré,
- * dans un stockage encore à choisir (voir docs/JOURNAL.md). Nullable en attendant la décision.
+ * dans un stockage encore à choisir (voir docs/journal/schema-db.md). Nullable en attendant la décision.
  */
 export const cvDocuments = pgTable("cv_documents", {
   id: id(),
