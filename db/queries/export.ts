@@ -30,7 +30,7 @@ export async function loadUserData(userId: string) {
       document: (await db.select({ status: cvDocuments.status, displayName: cvDocuments.displayName, analyzedAt: cvDocuments.analyzedAt, sizeBytes: cvDocuments.sizeBytes }).from(cvDocuments).where(eq(cvDocuments.userId, userId)))[0] ?? null,
       education: await db.select({ degree: cvEducation.degree, field: cvEducation.field, endYear: cvEducation.endYear }).from(cvEducation).where(eq(cvEducation.userId, userId)),
       experiences: await db.select({ title: cvExperiences.title, sector: cvExperiences.sector, durationMonths: cvExperiences.durationMonths, summary: cvExperiences.summary }).from(cvExperiences).where(eq(cvExperiences.userId, userId)),
-      skills: await db.select({ label: cvSkills.label }).from(cvSkills).where(eq(cvSkills.userId, userId)),
+      skills: await db.select({ label: cvSkills.label, kind: cvSkills.kind }).from(cvSkills).where(eq(cvSkills.userId, userId)),
       languages: await db.select({ language: cvLanguages.language, level: cvLanguages.level }).from(cvLanguages).where(eq(cvLanguages.userId, userId)),
     },
     radar: await db

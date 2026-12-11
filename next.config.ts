@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Envoi du CV par Server Action : 10 Mo de fichier + marge pour l'encodage du formulaire (défaut Next : 1 Mo).
+  // Le plafond réel (10 Mo) est vérifié par le serveur, voir lib/cv/file.ts.
+  experimental: { serverActions: { bodySizeLimit: "11mb" } },
   async headers() {
     return [
       {

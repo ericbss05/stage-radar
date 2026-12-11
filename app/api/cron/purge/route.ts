@@ -1,6 +1,6 @@
 import { lt } from "drizzle-orm";
 import { getDb } from "@/db";
-import { waitlist } from "@/db/schema";
+import { rateLimits, waitlist } from "@/db/schema";
 import { RETENTION_MONTHS } from "@/lib/constants/legal";
 
 // Pas de cache : la purge doit s'exécuter à chaque appel.
@@ -38,5 +38,9 @@ export async function GET(request: Request) {
     .where(lt(waitlist.consentAt, cutoff))
     .returning({ id: waitlist.id });
 
-  return Response.json({ deleted: deleted.length });
+  // Compteurs de limite de débit : une fenêtre dure au plus une heure, au-delà d'un jour ils ne servent plus.
+  const dayAgo = new Date(Date.now() - 24 * 3600 * 1000);
+  const staleCounters = await getDb().delete(rateLimits).where(lt(rateLimits.windowStart, dayAgo)).returning({ hits: rateLimits.hits });
+
+  return Response.json({ deleted: deleted.length, staleCounters: staleCounters.length });
 }

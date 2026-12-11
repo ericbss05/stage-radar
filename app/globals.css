@@ -27,6 +27,13 @@
   --shadow-relief: 0 1px 0 #fff inset, 0 0 0 1px rgb(11 11 12 / 0.05), 0 1px 2px rgb(11 11 12 / 0.06), 0 6px 16px -6px rgb(11 11 12 / 0.1), 0 24px 48px -24px rgb(11 11 12 / 0.2);
   --shadow-relief-dark: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.07), 0 1px 2px rgb(11 11 12 / 0.2), 0 12px 24px -8px rgb(11 11 12 / 0.35), 0 40px 80px -30px rgb(11 11 12 / 0.55);
 
+  --animate-rise: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  --animate-sweep: sweep 3.2s linear infinite;
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  --animate-pulse2: pulse2 1.4s ease-in-out infinite;
+  @keyframes pulse2 { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
   --animate-settle: settle 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes settle {
     from { opacity: 0; transform: translateY(14px); }
@@ -111,6 +118,9 @@
   .btn-ghost { height: 2.5rem; padding-inline: 1rem; font-size: 0.875rem; background: rgb(255 255 255 / 0.07); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(255 255 255 / 0.1); }
   .btn-ghost:hover { background: rgb(255 255 255 / 0.12); }
   .btn-sm { height: 2.5rem; padding-inline: 1rem; font-size: 0.875rem; }
+  /* Bouton secondaire sur fond clair (un seul bouton plein par zone : celui-ci n'est jamais le principal). */
+  .btn-soft { background: var(--color-panel); color: var(--color-ink); box-shadow: inset 0 0 0 1px rgb(11 11 12 / 0.06), 0 1px 2px rgb(11 11 12 / 0.06); }
+  .btn-soft:hover { background: color-mix(in srgb, var(--color-panel), var(--color-ink) 6%); }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
   /* ---------- Pastilles de niveau : neutres, avec un petit point ---------- */
@@ -144,6 +154,23 @@
   .field-area { min-height: 15rem; resize: vertical; line-height: 1.6; }
   .field { height: 2.75rem; padding-block: 0; }
   .field::placeholder { color: rgb(255 255 255 / 0.5); }
+
+  /* ---------- Champ sur fond clair (onboarding) ---------- */
+  .input { width: 100%; height: 2.75rem; border: 0; border-radius: var(--radius-md); background: var(--color-panel); box-shadow: inset 0 1px 3px rgb(11 11 12 / 0.12); padding-inline: 1rem; font-size: 0.9375rem; color: var(--color-ink); }
+  .input::placeholder { color: var(--color-ink-soft); }
+  .input[aria-invalid="true"] { box-shadow: inset 0 1px 3px rgb(11 11 12 / 0.12), 0 0 0 2px var(--color-orange-700); }
+
+  /* ---------- Interrupteur sur fond clair ---------- */
+  .switch-light input { -webkit-appearance: none; appearance: none; position: relative; display: block; flex-shrink: 0; width: 2.5rem; height: 1.5rem; margin: 0; border-radius: 999px; background: rgb(11 11 12 / 0.16); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25); transition: background-color 0.25s; cursor: pointer; }
+  .switch-light input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.4); transition: transform 0.3s cubic-bezier(0.3, 1.2, 0.4, 1); }
+  .switch-light input:checked { background: var(--color-orange-500); }
+  .switch-light input:checked::after { transform: translateX(1rem); }
+  .switch-light input[aria-invalid="true"] { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 2px var(--color-orange-700); }
+  @media (prefers-reduced-motion: reduce) { .switch-light input, .switch-light input::after { transition: none; } }
+
+  /* ---------- Squelette de chargement : même dimensions que le contenu final ---------- */
+  .skeleton { border-radius: var(--radius-md); background: rgb(11 11 12 / 0.08); animation: var(--animate-pulse2); }
+  @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
 
   /* ---------- Contrôle segmenté ---------- */
   .seg { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: 999px; background: rgb(255 255 255 / 0.06); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.08); }
@@ -211,6 +238,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .btn, .seg-thumb, .switch input::after, .acc summary::after { transition: none; }
+    .animate-rise, .animate-sweep, .animate-pulse2 { animation: none !important; }
   }
 }
 
