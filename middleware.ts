@@ -18,8 +18,10 @@ const isAuthPage = createRouteMatcher(["/connexion(.*)", "/inscription(.*)"]);
 // (ces deux dernières routes se protègent elles-mêmes par signature ou secret).
 export default clerkMiddleware(async (auth, req) => {
   if (isProtectedRoute(req)) {
-    // Sans session : redirection vers NEXT_PUBLIC_CLERK_SIGN_IN_URL (/connexion).
-    await auth.protect();
+    // Sans session : redirection vers NEXT_PUBLIC_CLERK_SIGN_IN_URL (/connexion), puis retour sur la page demandée.
+    // (auth.protect() renverrait un 404 aux requêtes qui ne viennent pas d'une navigation de navigateur.)
+    const { userId, redirectToSignIn } = await auth();
+    if (!userId) return redirectToSignIn({ returnBackUrl: req.url });
     return;
   }
 
