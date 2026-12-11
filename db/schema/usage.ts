@@ -31,3 +31,19 @@ export const providerCredits = pgTable(
   },
   (t) => [primaryKey({ columns: [t.provider, t.month] }), check("provider_credits_chk", sql`${t.used} >= 0`)],
 );
+
+/**
+ * Limite de débit par utilisateur : un compteur par action et par fenêtre de temps.
+ * En base plutôt qu'en mémoire : sur Vercel chaque requête peut tomber sur une instance différente,
+ * un compteur en mémoire ne limiterait rien. Aucune donnée personnelle (l'identifiant est interne).
+ */
+export const rateLimits = pgTable(
+  "rate_limits",
+  {
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    action: text("action").notNull(),
+    windowStart: tstz("window_start").notNull(),
+    hits: integer("hits").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.action, t.windowStart] }), index("rate_limits_window_idx").on(t.windowStart)],
+);

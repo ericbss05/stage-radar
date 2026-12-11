@@ -14,6 +14,8 @@ export const searchProfiles = pgTable(
     durationMonths: smallint("duration_months"),
     startDate: date("start_date"),
     city: text("city").notNull(),
+    /** Code postal de la commune (jamais d'adresse précise). Ajouté en phase 3. */
+    postcode: text("postcode"),
     radiusKm: integer("radius_km").notNull(),
     sectors: text("sectors").array().notNull().default(sql`'{}'::text[]`),
     /** Centre approximatif de la ville (arrondi à 2 décimales côté application). */

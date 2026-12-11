@@ -1,4 +1,5 @@
-import { index, integer, pgTable, smallint, text, uuid } from "drizzle-orm/pg-core";
+import { check, index, integer, pgTable, smallint, text, uuid } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import { createdAt, id, tstz, updatedAt } from "./_helpers";
 import { cvStatus } from "./enums";
 import { users } from "./users";
@@ -58,9 +59,14 @@ export const cvSkills = pgTable(
     id: id(),
     userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
     label: text("label").notNull(),
+    /** Nature de la caractéristique : compétence, outil ou domaine (ajouté en phase 3). */
+    kind: text("kind").notNull().default("skill"),
     createdAt: createdAt(),
   },
-  (t) => [index("cv_skills_user_idx").on(t.userId)],
+  (t) => [
+    index("cv_skills_user_idx").on(t.userId),
+    check("cv_skills_kind_chk", sql`${t.kind} in ('skill', 'tool', 'domain')`),
+  ],
 );
 
 export const cvLanguages = pgTable(
