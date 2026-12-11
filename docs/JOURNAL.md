@@ -128,8 +128,31 @@ Le prompt demande de s'arrêter sur ces points ; je garde le comportement actuel
 | PostHog | 10 | `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` |
 | Neon + Drizzle | déjà en place (waitlist) | `DATABASE_URL`, `DATABASE_URL_UNPOOLED` |
 
-## Phase 2 · Authentification (Clerk)
-(à remplir)
+## Phase 2 · Authentification (Clerk) + refonte de la base
+
+### Audit (2026-12-11) · ARRÊT : décision attendue
+Branche `phase-2-auth-db`, créée depuis `phase-1-marketing`. Rien n'a été modifié (code ni base).
+
+**Constats**
+- Next.js installé : **15.5.29** (le fichier de middleware s'appelle donc `middleware.ts`, à confirmer dans la doc Clerk au moment de l'étape 1). React 19.1.
+- `package.json` : `drizzle-orm ^0.44`, `drizzle-kit ^0.31`, `@neondatabase/serverless ^1.0`, `dotenv` déjà présents ; scripts `db:generate`, `db:migrate`, `db:push`, `db:studio` déjà présents ; **aucun** script `lint`/`test`, ni eslint, ni framework de test, ni Clerk.
+- Existant côté base : `drizzle.config.ts` (schéma `./db/schema.ts`, sortie `./drizzle`), `db/index.ts` (`getDb()` paresseux, driver `neon-http`), `db/schema.ts` (une seule table `waitlist`). **Pas de dossier `drizzle/`** : aucune migration n'a jamais été générée, la table a donc été créée autrement (probablement `db:push`).
+- Code qui utilise `waitlist` : `app/actions.ts` (désinscription) et `app/api/cron/purge/route.ts` (purge à 12 mois).
+- Variables présentes dans `.env.local` (noms seulement) : `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `IP_HASH_SALT`, `CRON_SECRET`, `WHATSAPP_CHANNEL_URL`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`. **Absentes** : `DATA_ENCRYPTION_KEY`, `CLERK_WEBHOOK_SIGNING_SECRET`.
+- Base Neon réelle (lecture seule : catalogue + `count(*)`) : PostgreSQL 18.7, région **eu-central-1** (Francfort). Une seule table : `public.waitlist` = **1 ligne**.
+- `docs/maquette-vite/` toujours **absent** (voir conflit 1 de la phase 1) : le thème des écrans Clerk ne pourra pas s'appuyer sur `Auth.tsx`.
+
+**Pourquoi je m'arrête**
+1. La base contient des données (1 ligne dans `waitlist`, probablement une adresse email d'inscrit) : règle d'arrêt de la mission.
+2. Conflit technique en plus : comme aucune migration n'existe, le premier `db:generate` produirait un `CREATE TABLE waitlist` qui échouerait sur cette base (la table existe déjà), et le prompt demande une « refonte complète ».
+
+**Options (aucune appliquée)**
+- **A · Conserver `waitlist` et ajouter les nouvelles tables (recommandé).** `waitlist` reste dans le schéma ; la migration initiale est générée puis ajustée pour que la création de `waitlist` soit `IF NOT EXISTS` (ou la migration est marquée comme déjà appliquée pour cette table). Rien n'est supprimé, le cron de purge et la désinscription continuent de marcher. La table disparaîtra d'elle-même avec la purge à 12 mois, ou à ta demande.
+- **B · Branche Neon.** Tu crées une branche Neon (copie de la base) ; je migre et teste dessus, `waitlist` reste intacte sur la branche principale. Utile si tu veux tester sans aucun risque ; demande de changer `DATABASE_URL` dans `.env.local`.
+- **C · Écrasement.** Sauvegarde (export de la ligne) puis suppression de `waitlist` et repartir d'une base vide. Déconseillé : détruit la seule trace de consentement existante sans nécessité.
+
+Pas de sauvegarde automatique faite : elle exigerait de lire l'adresse email, ce que je n'ai pas fait.
+
 
 ## Phase 3 · Onboarding
 (à remplir)
