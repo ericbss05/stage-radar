@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* La maquette de référence (docs/) ne fait pas partie du site : Tailwind ne doit pas y chercher de classes. */
+@source not "../docs";
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
