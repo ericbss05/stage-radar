@@ -1,4 +1,4 @@
-/** Durées de conservation d'une adresse de décideur (voir docs/journal/juridique.md). */
+/** Durées de conservation d'une adresse de décideur (voir docs/roadmap.md, points juridiques). */
 export const UNUSED_CONTACT_DAYS = 30;
 export const USED_CONTACT_MONTHS = 6;
 

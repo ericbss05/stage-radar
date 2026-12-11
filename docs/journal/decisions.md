@@ -1,4 +1,5 @@
-## Décisions d'architecture (ADR courtes)
+# Décisions techniques
+
 - 2026-12-10 · Route groups `(marketing)`, `(legal)`, `(auth)`, `(onboarding)`, `(app)` · séparer les layouts sans changer les URL · alternative écartée : tout imbriquer dans `(marketing)` (doublon d'en-tête sur les pages légales).
 
 - 2026-12-11 · Conserver `waitlist` et ajouter les nouvelles tables · rien de détruit, purge et désinscription continuent · alternatives écartées : branche Neon (changement de `DATABASE_URL`), écrasement (perd la preuve de consentement).
@@ -11,3 +12,5 @@
 - 2026-12-11 · Extraction du CV en 4 tables · retrait élément par élément · alternative écartée : un JSONB.
 - 2026-12-11 · Driver `neon-http` conservé · aucune transaction interactive nécessaire pour l'instant (cascade en base) · alternative : `neon-serverless` (WebSocket) si besoin.
 - 2026-12-11 · eslint 9 + vitest · eslint 10 incompatible avec `eslint-config-next@15` ; jest écarté (plus lourd à configurer en TypeScript ESM).
+- 2026-12-11 · Exclure `docs/` de `tsc` et de l'analyse Tailwind (`exclude` + `@source not`) · la maquette ne doit ni être typée avec le site ni gonfler le CSS (72 157 → 34 635 octets) · alternative écartée : laisser le scan automatique.
+- 2026-12-11 · Journal = faits accomplis dans `docs/journal/` ; prospectif dans `docs/roadmap.md` · éviter qu'un journal de travail se transforme en liste de tâches · alternative écartée : un seul fichier `docs/JOURNAL.md` (puis un découpage mêlant journal et feuille de route).
