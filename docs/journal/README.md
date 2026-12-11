@@ -2,12 +2,15 @@
 
 Trace écrite de ce qui a été **fait** (actions, fichiers, commandes, résultats, commits, décisions appliquées, problèmes corrigés). Le futur est dans [../roadmap.md](../roadmap.md), qui n'est pas du journal.
 
-- **Phase en cours** : 2 · Authentification (Clerk) et refonte de la base
+- **Phase en cours** : 3 · Onboarding (branché sur la base)
 - **Dernière mise à jour** : 2026-12-11
 
 ## Fichiers
 - [01-marketing.md](01-marketing.md) : phase 1, landing (audit initial et session du 2026-12-10)
 - [02-auth-db.md](02-auth-db.md) : phase 2, Clerk, schéma de la base, migration, vérifications (sessions du 2026-12-11)
+- [03-onboarding.md](03-onboarding.md) : phase 3, onboarding en 5 étapes, CV local, chargement
+- [dependances.md](dependances.md) : dépendances ajoutées (raison, licence, fiabilité)
+- [juridique.md](juridique.md) : vérifications juridiques et points à faire relire
 - [decisions.md](decisions.md) : décisions techniques prises (date, choix, raison)
 
 ## Comment tenir ce journal
