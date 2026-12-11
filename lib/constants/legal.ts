@@ -24,3 +24,10 @@ export const LEGAL = {
   transferSafeguard:
     "le Data Privacy Framework UE-États-Unis, auquel Vercel et Neon (groupe Databricks) sont certifiés, et les clauses contractuelles types de la Commission européenne prévues dans leurs accords de traitement des données",
 } as const;
+
+/**
+ * Version des textes juridiques (CGU et politique de confidentialité) affichés pendant l'onboarding.
+ * Source unique : enregistrée avec chaque consentement, pour savoir quel texte l'étudiant a accepté.
+ * À incrémenter à chaque changement de fond des textes. Le suffixe « brouillon » disparaît après relecture juridique.
+ */
+export const LEGAL_VERSION = "0.2-brouillon";
