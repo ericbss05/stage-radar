@@ -32,3 +32,6 @@
 - 2026-12-11 · Page `/chargement` : 2 étapes réelles, durée minimale d'affichage de 0,9 s · éviter un écran qui clignote, sans pourcentage inventé.
 - 2026-12-11 · `docs/DESIGN.md` (nom en majuscules, non suivi par git) lu comme `docs/design.md` ; laissé tel quel et non commité.
 - 2026-12-11 · Pas de thème sombre (inexistant dans le dépôt) ; la fenêtre d'aperçu sombre suit la charte clair.
+- 2026-12-12 · Plusieurs localisations : table `search_locations` (1 à 3 par profil, rayon propre à chacune, code INSEE stocké) · l'étudiant peut viser plusieurs villes avec des rayons différents · alternative écartée : un rayon unique partagé (moins flexible, UI à peine plus simple).
+- 2026-12-12 · Les colonnes `city/postcode/lat/lng/radius_km` de `search_profiles` sont conservées et reflètent la localisation n° 1 · pas de suppression de colonne, `city` est NOT NULL, les futures requêtes de classement devront lire `search_locations`.
+- 2026-12-12 · Même commune deux fois = refusé (comparaison par code INSEE) · une résolution par ligne, erreur rattachée à la bonne ligne ; la recherche de ville compte une demande par ligne dans la limite de débit.

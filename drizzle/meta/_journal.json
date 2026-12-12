@@ -15,6 +15,13 @@
       "when": 1796992142736,
       "tag": "0001_onboarding_phase3",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797069650725,
+      "tag": "0002_search_locations",
+      "breakpoints": true
     }
   ]
 }

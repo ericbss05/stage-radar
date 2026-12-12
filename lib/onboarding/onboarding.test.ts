@@ -56,17 +56,27 @@ describe("étape 2 : recherche", () => {
   });
 });
 
-describe("étape 3 : zone", () => {
-  const ok = { place: "Dijon", radiusKm: 30, sectors: [] };
-  it("accepte une saisie valide", () => expect(zoneSchema.safeParse(ok).success).toBe(true));
-  it("exige une ville", () => {
-    const r = zoneSchema.safeParse({ ...ok, place: "   " });
-    expect(r.success).toBe(false);
-    if (!r.success) expect(fieldErrors(r.error).place).toBe("Indique une ville ou un code postal pour centrer la recherche.");
+describe("étape 3 : zone (1 à 3 localisations)", () => {
+  const loc = { place: "Dijon", radiusKm: 30 };
+  const ok = { locations: [loc], sectors: [] };
+  it("accepte une localisation, ou trois", () => {
+    expect(zoneSchema.safeParse(ok).success).toBe(true);
+    expect(zoneSchema.safeParse({ ...ok, locations: [loc, { place: "Lyon", radiusKm: 20 }, { place: "Paris", radiusKm: 10 }] }).success).toBe(true);
   });
-  it("borne le rayon : 5 à 100 km, par pas de 5", () => {
-    for (const radiusKm of [0, 4, 7, 105, 101, 30.5]) expect(zoneSchema.safeParse({ ...ok, radiusKm }).success, String(radiusKm)).toBe(false);
-    for (const radiusKm of [5, 30, 100]) expect(zoneSchema.safeParse({ ...ok, radiusKm }).success).toBe(true);
+  it("refuse zéro ou quatre localisations", () => {
+    const none = zoneSchema.safeParse({ ...ok, locations: [] });
+    expect(none.success).toBe(false);
+    if (!none.success) expect(fieldErrors(none.error, true).locations).toBe("Indique au moins une localisation.");
+    expect(zoneSchema.safeParse({ ...ok, locations: Array(4).fill(loc) }).success).toBe(false);
+  });
+  it("exige une ville dans chaque ligne, avec l'erreur rattachée à la bonne ligne", () => {
+    const r = zoneSchema.safeParse({ ...ok, locations: [loc, { place: "   ", radiusKm: 30 }] });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(fieldErrors(r.error, true)["locations.1.place"]).toBe("Indique une ville ou un code postal pour centrer la recherche.");
+  });
+  it("borne le rayon de chaque ligne : 5 à 100 km, par pas de 5", () => {
+    for (const radiusKm of [0, 4, 7, 105, 101, 30.5]) expect(zoneSchema.safeParse({ ...ok, locations: [{ ...loc, radiusKm }] }).success, String(radiusKm)).toBe(false);
+    for (const radiusKm of [5, 30, 100]) expect(zoneSchema.safeParse({ ...ok, locations: [{ ...loc, radiusKm }] }).success).toBe(true);
   });
   it("refuse un secteur inconnu", () => expect(zoneSchema.safeParse({ ...ok, sectors: ["Armement"] }).success).toBe(false));
 });

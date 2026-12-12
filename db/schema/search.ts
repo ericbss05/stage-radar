@@ -50,3 +50,32 @@ export const searchProfileJobs = pgTable(
     index("search_profile_jobs_profile_idx").on(t.searchProfileId),
   ],
 );
+
+/**
+ * Localisations visées : 1 à 3 par profil, chacune avec son rayon (ajouté après la phase 3).
+ * Les colonnes `city`, `postcode`, `lat`, `lng`, `radius_km` de `search_profiles` restent et reflètent la
+ * localisation n° 1 (« principale ») : on ne supprime pas de colonne, et `city` est NOT NULL.
+ * Jamais d'adresse précise : commune, code postal, centre arrondi à ~1 km.
+ */
+export const searchLocations = pgTable(
+  "search_locations",
+  {
+    id: id(),
+    searchProfileId: uuid("search_profile_id").notNull().references(() => searchProfiles.id, { onDelete: "cascade" }),
+    city: text("city").notNull(),
+    postcode: text("postcode").notNull(),
+    /** Code INSEE : évite de confondre deux communes de même nom et les doublons. */
+    citycode: text("citycode"),
+    lat: doublePrecision("lat").notNull(),
+    lng: doublePrecision("lng").notNull(),
+    radiusKm: integer("radius_km").notNull(),
+    position: smallint("position").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    check("search_locations_radius_chk", sql`${t.radiusKm} between 1 and 200`),
+    check("search_locations_position_chk", sql`${t.position} between 1 and 3`),
+    unique("search_locations_position_uq").on(t.searchProfileId, t.position),
+    index("search_locations_profile_idx").on(t.searchProfileId),
+  ],
+);

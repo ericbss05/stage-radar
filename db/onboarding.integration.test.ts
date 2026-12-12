@@ -1,5 +1,6 @@
 import { config } from "dotenv";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
+import type { Place } from "@/lib/geo";
 import { afterAll, describe, expect, it } from "vitest";
 
 config({ path: ".env.local" });
@@ -62,19 +63,20 @@ describe.skipIf(!run)("onboarding sur la base réelle", () => {
     expect((await s.submitSearch(u.id, search)).ok).toBe(false); // pas sans consentement
     expect((await q.getOnboardingState(u.id)).progress).toEqual({ consentsOk: false, searchOk: false, zoneOk: false });
     await s.submitConsents(u.id, { cgu: true, profil: true, newsletterBeta: false });
-    expect((await s.submitZone(u.id, { place: "Dijon", radiusKm: 30, sectors: [] }, dijon)).ok).toBe(false); // pas avant l'étape 2
+    expect((await s.submitZone(u.id, { locations: [{ place: "Dijon", radiusKm: 30 }], sectors: [] }, dijon)).ok).toBe(false); // pas avant l'étape 2
     expect((await s.submitSearch(u.id, search)).ok).toBe(true);
     expect((await q.getOnboardingState(u.id)).progress).toEqual({ consentsOk: true, searchOk: true, zoneOk: false });
     expect((await s.submitFinal(u.id)).ok).toBe(false); // incomplet : refusé, rien posé
     expect((await getDb().select().from(permissions).where(eq(permissions.userId, u.id)))).toHaveLength(0);
 
     // Zone introuvable : erreur claire, rien d'enregistré
-    const empty = await s.submitZone(u.id, { place: "Zzzzzz", radiusKm: 30, sectors: [] }, { searchPlaces: async () => [] });
-    expect(empty).toMatchObject({ ok: false, errors: { place: expect.stringContaining("pas trouvé") } });
+    const empty = await s.submitZone(u.id, { locations: [{ place: "Zzzzzz", radiusKm: 30 }], sectors: [] }, { searchPlaces: async () => [] });
+    expect(empty).toMatchObject({ ok: false, errors: { "locations.0.place": expect.stringContaining("pas trouvé") } });
 
-    expect((await s.submitZone(u.id, { place: "Dijon", radiusKm: 25, sectors: ["Numérique"] }, dijon)).ok).toBe(true);
+    expect((await s.submitZone(u.id, { locations: [{ place: "Dijon", radiusKm: 25 }], sectors: ["Numérique"] }, dijon)).ok).toBe(true);
     const p = await q.getSearchProfile(u.id);
     expect(p).toMatchObject({ city: "Dijon", postcode: "21000", lat: 47.33, lng: 5.03, radiusKm: 25, durationMonths: 6 });
+    expect(p!.locations).toEqual([expect.objectContaining({ city: "Dijon", postcode: "21000", citycode: "21231", radiusKm: 25, position: 1 })]);
     expect(p!.jobs.map((j) => j.jobRef)).toEqual(["vente", "audit"]);
 
     // Modifier les postes remplace l'ancienne liste
@@ -94,6 +96,44 @@ describe.skipIf(!run)("onboarding sur la base réelle", () => {
     const [again] = await getDb().select().from(users).where(eq(users.id, u.id));
     expect(again.onboardingCompletedAt!.getTime()).toBe(first);
     expect(await getDb().select().from(searchProfiles).where(eq(searchProfiles.userId, u.id))).toHaveLength(1);
+  });
+
+  it("plusieurs localisations : ordre, rayons propres, remplacement, doublon refusé, miroir de la n° 1", async () => {
+    const s = await import("@/lib/onboarding/service");
+    const q = await import("@/db/queries/onboarding");
+    const u = await newUser("multi");
+    await s.submitConsents(u.id, { cgu: true, profil: true, newsletterBeta: false });
+    await s.submitSearch(u.id, search);
+    const places: Record<string, Place> = {
+      Dijon: { city: "Dijon", postcode: "21000", citycode: "21231", lat: 47.33, lng: 5.03, context: "21" },
+      Lyon: { city: "Lyon", postcode: "69001", citycode: "69123", lat: 45.76, lng: 4.84, context: "69" },
+      Paris: { city: "Paris", postcode: "75001", citycode: "75056", lat: 48.86, lng: 2.35, context: "75" },
+    };
+    const geo = { searchPlaces: async (query: string) => [places[query]].filter(Boolean) };
+    const loc = (place: string, radiusKm: number) => ({ place, radiusKm });
+
+    expect((await s.submitZone(u.id, { locations: [loc("Lyon", 20), loc("Dijon", 50), loc("Paris", 10)], sectors: [] }, geo)).ok).toBe(true);
+    let p = (await q.getSearchProfile(u.id))!;
+    expect(p.locations.map((l) => [l.position, l.city, l.radiusKm])).toEqual([[1, "Lyon", 20], [2, "Dijon", 50], [3, "Paris", 10]]);
+    expect(p).toMatchObject({ city: "Lyon", radiusKm: 20, postcode: "69001" }); // colonnes historiques = localisation n° 1
+
+    // doublon (même commune deux fois) : refusé, l'ancien état reste
+    const dup = await s.submitZone(u.id, { locations: [loc("Dijon", 20), loc("Dijon", 30)], sectors: [] }, geo);
+    expect(dup).toMatchObject({ ok: false, errors: { "locations.1.place": "Cette commune est déjà dans ta liste." } });
+    expect((await q.getSearchProfile(u.id))!.locations).toHaveLength(3);
+
+    // une ligne introuvable : erreur sur CETTE ligne, rien n'est modifié
+    const bad = await s.submitZone(u.id, { locations: [loc("Dijon", 20), loc("Zzz", 30)], sectors: [] }, geo);
+    expect(bad).toMatchObject({ ok: false, errors: { "locations.1.place": expect.stringContaining("pas trouvé") } });
+    expect((await q.getSearchProfile(u.id))!.locations.map((l) => l.city)).toEqual(["Lyon", "Dijon", "Paris"]);
+
+    // remplacement par une seule
+    expect((await s.submitZone(u.id, { locations: [loc("Paris", 40)], sectors: [] }, geo)).ok).toBe(true);
+    p = (await q.getSearchProfile(u.id))!;
+    expect(p.locations.map((l) => l.city)).toEqual(["Paris"]);
+    expect(p.city).toBe("Paris");
+    // 4 lignes : refusées par la validation
+    expect((await s.submitZone(u.id, { locations: Array(4).fill(loc("Paris", 5)), sectors: [] }, geo)).ok).toBe(false);
   });
 
   it("CV : refusé sans consentement, traité avec, supprimé à la demande", async () => {
@@ -185,7 +225,7 @@ describe.skipIf(!run)("onboarding sur la base réelle", () => {
 
     await s.submitConsents(u.id, { cgu: true, profil: true, newsletterBeta: true });
     await s.submitSearch(u.id, search);
-    await s.submitZone(u.id, { place: "Dijon", radiusKm: 30, sectors: ["Commerce"] }, dijon);
+    await s.submitZone(u.id, { locations: [{ place: "Dijon", radiusKm: 30 }], sectors: ["Commerce"] }, dijon);
     await cv.submitCv(u.id, { bytes: buildPdf(), mime: MIME_PDF, consent: true });
     await s.submitFinal(u.id);
     const { enforceRateLimit } = await import("@/lib/rate-limit");
@@ -193,7 +233,7 @@ describe.skipIf(!run)("onboarding sur la base réelle", () => {
 
     const out: Record<string, any> = await exportMyDataWith({ getUser: async () => u, loadData: loadUserData, audit: async () => {} });
     const json = JSON.stringify(out);
-    expect(out.searchProfile).toMatchObject({ city: "Dijon", postcode: "21000", sectors: ["Commerce"] });
+    expect(out.searchProfile).toMatchObject({ city: "Dijon", postcode: "21000", sectors: ["Commerce"], locations: [expect.objectContaining({ city: "Dijon", radiusKm: 30 })] });
     expect(out.consents.length).toBe(4); // cgu, profil, newsletter_beta, cv_analysis
     expect(out.cv.skills.some((x: { kind: string }) => x.kind === "tool")).toBe(true);
     expect(out.cv.education.length).toBeGreaterThan(0);
@@ -202,6 +242,8 @@ describe.skipIf(!run)("onboarding sur la base réelle", () => {
     expect(json).not.toMatch(/Marchetti|storageKey/);
 
     expect(await deleteUserByClerkId(u.clerkUserId)).toBe(true);
+    const [{ n: orphanLocations }] = await getDb().select({ n: sql<number>`count(*)::int` }).from(t.searchLocations).where(sql`${t.searchLocations.city} = 'Dijon' and ${t.searchLocations.searchProfileId} not in (select id from search_profiles)`);
+    expect(orphanLocations).toBe(0);
     for (const [name, table] of Object.entries({
       searchProfiles: t.searchProfiles, consents: t.consents, permissions: t.permissions, cvDocuments: t.cvDocuments,
       cvSkills: t.cvSkills, cvLanguages: t.cvLanguages, cvEducation: t.cvEducation, cvExperiences: t.cvExperiences, rateLimits: t.rateLimits,

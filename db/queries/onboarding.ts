@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { consents, permissions, searchProfileJobs, searchProfiles, users } from "@/db/schema";
+import { consents, permissions, searchLocations, searchProfileJobs, searchProfiles, users } from "@/db/schema";
 import { LEGAL_VERSION } from "@/lib/constants/legal";
 import { familyOf, POSTES } from "@/lib/onboarding/catalog";
 import type { OnboardingProgress } from "@/lib/onboarding/steps";
@@ -46,7 +46,12 @@ export async function getSearchProfile(userId: string) {
     .from(searchProfileJobs)
     .where(eq(searchProfileJobs.searchProfileId, profile.id))
     .orderBy(asc(searchProfileJobs.position));
-  return { ...profile, jobs };
+  const locations = await db
+    .select({ city: searchLocations.city, postcode: searchLocations.postcode, citycode: searchLocations.citycode, lat: searchLocations.lat, lng: searchLocations.lng, radiusKm: searchLocations.radiusKm, position: searchLocations.position })
+    .from(searchLocations)
+    .where(eq(searchLocations.searchProfileId, profile.id))
+    .orderBy(asc(searchLocations.position));
+  return { ...profile, jobs, locations };
 }
 
 /** Étape 2. Crée le profil si besoin (ville vide en attendant l'étape 3), puis remplace les postes. */
@@ -77,16 +82,26 @@ export async function saveSearch(userId: string, input: SearchInput) {
   ]);
 }
 
-export type ZoneToSave = { city: string; postcode: string; lat: number; lng: number; radiusKm: number; sectors: string[] };
+export type LocationToSave = { city: string; postcode: string; citycode: string; lat: number; lng: number; radiusKm: number };
 
-/** Étape 3. Exige l'étape 2 (le profil existe). Renvoie false sinon. */
-export async function saveZone(userId: string, zone: ZoneToSave): Promise<boolean> {
-  const rows = await getDb()
-    .update(searchProfiles)
-    .set({ city: zone.city, postcode: zone.postcode, lat: zone.lat, lng: zone.lng, radiusKm: zone.radiusKm, sectors: zone.sectors })
-    .where(eq(searchProfiles.userId, userId))
-    .returning({ id: searchProfiles.id });
-  return rows.length > 0;
+/**
+ * Étape 3. Exige l'étape 2 (le profil existe). Remplace TOUTES les localisations en une transaction (db.batch),
+ * et recopie la n° 1 dans les colonnes historiques de `search_profiles`. Renvoie false sans profil.
+ */
+export async function saveLocations(userId: string, locations: LocationToSave[], sectors: string[]): Promise<boolean> {
+  const db = getDb();
+  const [profile] = await db.select({ id: searchProfiles.id }).from(searchProfiles).where(eq(searchProfiles.userId, userId)).limit(1);
+  if (!profile || locations.length === 0) return false;
+  const main = locations[0];
+  await db.batch([
+    db.delete(searchLocations).where(eq(searchLocations.searchProfileId, profile.id)),
+    db.insert(searchLocations).values(locations.map((l, i) => ({ ...l, searchProfileId: profile.id, position: i + 1 }))),
+    db
+      .update(searchProfiles)
+      .set({ city: main.city, postcode: main.postcode, lat: main.lat, lng: main.lng, radiusKm: main.radiusKm, sectors })
+      .where(eq(searchProfiles.id, profile.id)),
+  ]);
+  return true;
 }
 
 export function progressFrom(
@@ -96,7 +111,7 @@ export function progressFrom(
   return {
     consentsOk: latest.cgu === true && latest.profil === true,
     searchOk: !!profile && !!profile.startDate && profile.durationMonths !== null && profile.jobs.length > 0,
-    zoneOk: !!profile && profile.city !== "" && profile.lat !== null && profile.lng !== null,
+    zoneOk: !!profile && profile.locations.length > 0,
   };
 }
 

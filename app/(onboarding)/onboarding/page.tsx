@@ -37,7 +37,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
         { label: "Recherche", value: `${KIND_LABEL[profile.kind]} · ${dureeLabel(profile.durationMonths)}`, step: 2 },
         { label: "Début", value: profile.startDate ? longDate(profile.startDate) : "—", step: 2 },
         { label: "Poste visé", value: profile.jobs.map((j) => posteLabel(j.jobRef)).join(", ") || "—", step: 2 },
-        { label: "Zone", value: profile.city ? `${profile.city}${profile.postcode ? ` (${profile.postcode})` : ""} · ${profile.radiusKm} km` : "—", step: 3 },
+        { label: profile.locations.length > 1 ? "Zones" : "Zone", value: profile.locations.map((l) => `${l.city} (${l.postcode}) · ${l.radiusKm} km`).join(" ; ") || "—", step: 3 },
         { label: "Secteurs", value: profile.sectors.join(", ") || "Tous les secteurs", step: 3 },
         { label: "CV", value: cvItems ? `${cvItems} éléments retenus, identité retirée` : "Pas de CV", step: 4 },
       ]
@@ -55,7 +55,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
           jobs: profile?.jobs.map((j) => j.jobRef) ?? [],
         }} />
       )}
-      {step === 3 && <StepZone key={3} initial={{ place: profile?.city ?? "", radiusKm: profile?.city ? profile.radiusKm : 30, sectors: profile?.sectors ?? [] }} />}
+      {step === 3 && <StepZone key={3} initial={{
+          locations: profile?.locations.length
+            ? profile.locations.map((l) => ({ place: l.city, citycode: l.citycode ?? undefined, radiusKm: l.radiusKm }))
+            : [{ place: "", radiusKm: 30 }],
+          sectors: profile?.sectors ?? [],
+        }} />}
       {step === 4 && cv && <StepCv key={4} initialView={cv} initialConsent={!!latest.cv_analysis} />}
       {step === 5 && <StepRecap key={5} rows={recap} />}
     </OnboardingChrome>

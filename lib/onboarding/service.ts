@@ -1,5 +1,5 @@
 import {
-  completeOnboarding, getOnboardingState, IncompleteOnboardingError, recordConsents, saveSearch, saveZone,
+  completeOnboarding, getOnboardingState, IncompleteOnboardingError, recordConsents, saveLocations, saveSearch, type LocationToSave,
 } from "@/db/queries/onboarding";
 import { defaultGeocoder, type Geocoder, type Place } from "@/lib/geo";
 import { enforceRateLimit, RateLimitError } from "@/lib/rate-limit";
@@ -39,17 +39,26 @@ export async function submitZone(userId: string, raw: unknown, geocoder: Geocode
   const { progress } = await getOnboardingState(userId);
   if (!progress.searchOk) return { ok: false, errors: { form: "Réponds d’abord aux questions de l’étape 2." } };
   const parsed = zoneSchema.safeParse(raw);
-  if (!parsed.success) return { ok: false, errors: fieldErrors(parsed.error) };
-  try {
-    await enforceRateLimit(userId, "city_search");
-  } catch (e) {
-    if (e instanceof RateLimitError) return { ok: false, errors: { place: RATE_MESSAGE } };
-    throw e;
+  if (!parsed.success) return { ok: false, errors: fieldErrors(parsed.error, true) };
+
+  // Chaque localisation est résolue à part : l'erreur est rattachée à la bonne ligne du formulaire.
+  const resolved: LocationToSave[] = [];
+  const errors: Record<string, string> = {};
+  for (const [i, loc] of parsed.data.locations.entries()) {
+    try {
+      await enforceRateLimit(userId, "city_search");
+    } catch (e) {
+      if (e instanceof RateLimitError) return { ok: false, errors: { [`locations.${i}.place`]: RATE_MESSAGE } };
+      throw e;
+    }
+    const found = await resolvePlace(loc, geocoder);
+    if (!found.ok) { errors[`locations.${i}.place`] = found.error; continue; }
+    const { city, postcode, citycode, lat, lng } = found.place;
+    if (resolved.some((r) => r.citycode === citycode)) { errors[`locations.${i}.place`] = "Cette commune est déjà dans ta liste."; continue; }
+    resolved.push({ city, postcode, citycode, lat, lng, radiusKm: loc.radiusKm });
   }
-  const found = await resolvePlace(parsed.data, geocoder);
-  if (!found.ok) return { ok: false, errors: { place: found.error } };
-  const { city, postcode, lat, lng } = found.place;
-  await saveZone(userId, { city, postcode, lat, lng, radiusKm: parsed.data.radiusKm, sectors: parsed.data.sectors });
+  if (Object.keys(errors).length) return { ok: false, errors };
+  await saveLocations(userId, resolved, parsed.data.sectors);
   return { ok: true, data: null };
 }
 

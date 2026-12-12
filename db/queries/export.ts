@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import {
   applications, auditEvents, companies, consents, contactLookups, cvDocuments, cvEducation, cvExperiences,
-  cvLanguages, cvSkills, permissions, quotaUsage, radarEntries, searchProfileJobs, searchProfiles, users,
+  cvLanguages, cvSkills, permissions, quotaUsage, radarEntries, searchLocations, searchProfileJobs, searchProfiles, users,
 } from "@/db/schema";
 
 /**
@@ -21,9 +21,14 @@ export async function loadUserData(userId: string) {
         .select({ jobRef: searchProfileJobs.jobRef, label: searchProfileJobs.label, family: searchProfileJobs.family, position: searchProfileJobs.position })
         .from(searchProfileJobs).where(eq(searchProfileJobs.searchProfileId, profile.id))
     : [];
+  const locations = profile
+    ? await db
+        .select({ city: searchLocations.city, postcode: searchLocations.postcode, lat: searchLocations.lat, lng: searchLocations.lng, radiusKm: searchLocations.radiusKm, position: searchLocations.position })
+        .from(searchLocations).where(eq(searchLocations.searchProfileId, profile.id))
+    : [];
   return {
     user,
-    searchProfile: profile ? { ...profile, id: undefined, userId: undefined, jobs } : null,
+    searchProfile: profile ? { ...profile, id: undefined, userId: undefined, jobs, locations } : null,
     consents: await db.select({ type: consents.type, granted: consents.granted, textVersion: consents.textVersion, createdAt: consents.createdAt }).from(consents).where(eq(consents.userId, userId)),
     permissions: (await db.select({ sendApplications: permissions.sendApplications, attachCv: permissions.attachCv, nightlyRefresh: permissions.nightlyRefresh }).from(permissions).where(eq(permissions.userId, userId)))[0] ?? null,
     cv: {

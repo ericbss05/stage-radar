@@ -37,7 +37,9 @@ export const searchSchema = z.object({
 });
 export type SearchInput = z.infer<typeof searchSchema>;
 
-export const zoneSchema = z.object({
+export const MAX_LOCATIONS = 3;
+
+const locationSchema = z.object({
   /** Saisie libre : ville ou code postal. Le serveur la transforme en commune via la Base Adresse Nationale. */
   place: z.string().trim().min(1, "Indique une ville ou un code postal pour centrer la recherche.").max(80, "Cette saisie est trop longue."),
   /** Code INSEE de la suggestion choisie (aide à départager deux communes de même nom). */
@@ -48,6 +50,14 @@ export const zoneSchema = z.object({
     .min(RADIUS_MIN, `Le rayon minimum est ${RADIUS_MIN} km.`)
     .max(RADIUS_MAX, `Le rayon maximum est ${RADIUS_MAX} km.`)
     .refine((r) => r % RADIUS_STEP === 0, "Le rayon se règle par pas de 5 km."),
+});
+
+export const zoneSchema = z.object({
+  /** 1 à 3 localisations, chacune avec son rayon. */
+  locations: z
+    .array(locationSchema)
+    .min(1, "Indique au moins une localisation.")
+    .max(MAX_LOCATIONS, `Tu peux indiquer ${MAX_LOCATIONS} localisations au maximum.`),
   sectors: z
     .array(z.string().refine((s) => (SECTEURS as readonly string[]).includes(s), "Secteur inconnu."))
     .max(SECTEURS.length)
@@ -56,10 +66,11 @@ export const zoneSchema = z.object({
 export type ZoneInput = z.infer<typeof zoneSchema>;
 
 /** Transforme les erreurs Zod en { champ: message } (un message par champ, le premier). */
-export function fieldErrors(error: z.ZodError): Record<string, string> {
+export function fieldErrors(error: z.ZodError, deep = false): Record<string, string> {
   const out: Record<string, string> = {};
   for (const issue of error.issues) {
-    const key = String(issue.path[0] ?? "form");
+    // deep : chemin complet (« locations.1.place ») pour les listes dont chaque ligne a ses erreurs.
+    const key = (deep ? issue.path.join(".") : String(issue.path[0] ?? "")) || "form";
     out[key] ??= issue.message;
   }
   return out;

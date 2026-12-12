@@ -2,6 +2,9 @@
 
 Faits accomplis uniquement.
 
+## 2026-12-12 · Plusieurs localisations (branche `phase-3-multi-locations`)
+Étape 3 : 1 à 3 localisations, chacune avec sa commune (suggestions BAN) et son rayon ; ajout et retrait de lignes, doublons refusés, erreurs par ligne ; récapitulatif « Zones ». Migration `0002_search_locations` appliquée à la base de dev (nouvelle table + reprise des profils existants comme localisation n° 1, aucun DROP). Export et cascade de suppression couvrent la table. Vérifications : lint, `tsc`, build OK ; `RUN_DB_TESTS=1 npx vitest run` : 10 fichiers, 85 tests passent (dont ordre, remplacement, doublon, ligne introuvable, plafond de 3). **Non vérifié** : rendu et parcours dans un navigateur connecté ; la reprise des profils existants n'a pas pu être contrôlée sur des données réelles (aucun profil complet en base de dev).
+
 ## 2026-12-11 · Onboarding en 5 étapes branché sur la base (branche `phase-3-onboarding`)
 
 **Parcours.** `/onboarding?etape=1…5` (groupe `(onboarding)`), étape et reprise calculées depuis la base (`lib/onboarding/steps.ts`). `/radar` et `/profil` renvoient déjà vers `/onboarding` sans `onboarding_completed_at` (layout `(app)`) ; `/onboarding` renvoie vers `/radar` une fois terminé ; sans session le middleware renvoie vers `/connexion`. `/chargement` : réservée aux onboardings terminés, 2 étapes réelles puis redirection vers `/radar`.
