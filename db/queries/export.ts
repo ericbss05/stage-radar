@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import {
   applications, auditEvents, companies, consents, contactLookups, cvDocuments, cvEducation, cvExperiences,
-  cvLanguages, cvSkills, permissions, quotaUsage, radarEntries, searchLocations, searchProfileJobs, searchProfiles, users,
+  cvLanguages, cvSkills, exposures, permissions, quotaUsage, radarEntries, radars, searchLocations, searchProfileJobs, searchProfiles, users,
 } from "@/db/schema";
 
 /**
@@ -45,6 +45,8 @@ export async function loadUserData(userId: string) {
         scoreProximity: radarEntries.scoreProximity, reasons: radarEntries.reasons, status: radarEntries.status, decidedAt: radarEntries.decidedAt,
       })
       .from(radarEntries).innerJoin(companies, eq(companies.id, radarEntries.companyId)).where(eq(radarEntries.userId, userId)),
+    engineRadar: (await db.select({ spec: radars.spec, lastRunAt: radars.lastRunAt, lastActiveAt: radars.lastActiveAt }).from(radars).where(eq(radars.userId, userId)))[0] ?? null,
+    exposures: await db.select({ siren: exposures.siren, siret: exposures.siret, shownAt: exposures.shownAt, action: exposures.action }).from(exposures).where(eq(exposures.userId, userId)),
     contactLookups: await db
       .select({ siren: companies.siren, family: contactLookups.family, state: contactLookups.state, contactKind: contactLookups.contactKind, roleLabel: contactLookups.roleLabel })
       .from(contactLookups)

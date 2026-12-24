@@ -1,0 +1,41 @@
+{
+ "token": {
+  "access_token": "jeton-fictif",
+  "expires_in": 1499
+ },
+ "search": {
+  "hits": 3,
+  "items": [
+   {
+    "siret": "11111111100011",
+    "office_name": "Alpha",
+    "company_name": "Alpha",
+    "hiring_potential": 87,
+    "location": {
+     "lat": 47.322,
+     "lon": 5.041
+    }
+   },
+   {
+    "siret": "55555555500011",
+    "office_name": "Epsilon",
+    "company_name": "Epsilon",
+    "hiring_potential": 64,
+    "location": {
+     "lat": 47.322,
+     "lon": 5.041
+    }
+   },
+   {
+    "siret": "66666666600011",
+    "office_name": "Paul Martin",
+    "company_name": "Paul Martin",
+    "hiring_potential": 40,
+    "location": {
+     "lat": 47.322,
+     "lon": 5.041
+    }
+   }
+  ]
+ }
+}

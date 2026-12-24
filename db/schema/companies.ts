@@ -1,4 +1,4 @@
-import { boolean, check, doublePrecision, index, pgTable, text } from "drizzle-orm/pg-core";
+import { boolean, check, doublePrecision, index, jsonb, pgTable, text } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { createdAt, id, tstz, updatedAt } from "./_helpers";
 import { siteStatus } from "./enums";
@@ -41,6 +41,12 @@ export const companySites = pgTable(
     url: text("url"),
     status: siteStatus("status").notNull(),
     resolvedAt: tstz("resolved_at").notNull().defaultNow(),
+    /** Moteur : méthode (cache, lba, firecrawl, google_places) et preuve de la vérification. */
+    method: text("method"),
+    evidence: jsonb("evidence"),
+    /** Seule donnée Google conservée durablement. */
+    placeId: text("place_id"),
+    expiresAt: tstz("expires_at"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

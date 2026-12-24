@@ -22,6 +22,13 @@
       "when": 1797069650725,
       "tag": "0002_search_locations",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798117148111,
+      "tag": "0003_search_engine",
+      "breakpoints": true
     }
   ]
 }

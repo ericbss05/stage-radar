@@ -1,0 +1,203 @@
+{
+ "page1": {
+  "header": {
+   "total": 4,
+   "curseur": "*",
+   "curseurSuivant": "CURSEUR2"
+  },
+  "etablissements": [
+   {
+    "siren": "111111111",
+    "siret": "11111111100011",
+    "statutDiffusionEtablissement": "O",
+    "trancheEffectifsEtablissement": "11",
+    "activitePrincipaleNAF25Etablissement": "62.10Y",
+    "uniteLegale": {
+     "categorieJuridiqueUniteLegale": "5710",
+     "denominationUniteLegale": "ALPHA LOGICIEL"
+    },
+    "adresseEtablissement": {
+     "numeroVoieEtablissement": "1",
+     "typeVoieEtablissement": "RUE",
+     "libelleVoieEtablissement": "DES TESTS",
+     "codePostalEtablissement": "21000",
+     "libelleCommuneEtablissement": "DIJON",
+     "codeCommuneEtablissement": "21231",
+     "coordonneeLambertAbscisseEtablissement": "854000.0",
+     "coordonneeLambertOrdonneeEtablissement": "6692000.0"
+    },
+    "periodesEtablissement": [
+     {
+      "dateFin": null,
+      "etatAdministratifEtablissement": "A",
+      "activitePrincipaleEtablissement": "62.01Z",
+      "enseigne1Etablissement": null
+     }
+    ]
+   },
+   {
+    "siren": "222222222",
+    "siret": "22222222200011",
+    "statutDiffusionEtablissement": "O",
+    "trancheEffectifsEtablissement": "11",
+    "activitePrincipaleNAF25Etablissement": "62.10Y",
+    "uniteLegale": {
+     "categorieJuridiqueUniteLegale": "1000",
+     "denominationUniteLegale": "DUPONT JEAN"
+    },
+    "adresseEtablissement": {
+     "numeroVoieEtablissement": "1",
+     "typeVoieEtablissement": "RUE",
+     "libelleVoieEtablissement": "DES TESTS",
+     "codePostalEtablissement": "21000",
+     "libelleCommuneEtablissement": "DIJON",
+     "codeCommuneEtablissement": "21231",
+     "coordonneeLambertAbscisseEtablissement": "854000.0",
+     "coordonneeLambertOrdonneeEtablissement": "6692000.0"
+    },
+    "periodesEtablissement": [
+     {
+      "dateFin": null,
+      "etatAdministratifEtablissement": "A",
+      "activitePrincipaleEtablissement": "62.01Z",
+      "enseigne1Etablissement": null
+     }
+    ]
+   }
+  ]
+ },
+ "page2": {
+  "header": {
+   "total": 4,
+   "curseur": "CURSEUR2",
+   "curseurSuivant": "CURSEUR2"
+  },
+  "etablissements": [
+   {
+    "siren": "333333333",
+    "siret": "33333333300011",
+    "statutDiffusionEtablissement": "O",
+    "trancheEffectifsEtablissement": "11",
+    "activitePrincipaleNAF25Etablissement": "62.10Y",
+    "uniteLegale": {
+     "categorieJuridiqueUniteLegale": "5710",
+     "denominationUniteLegale": "GAMMA CONSEIL"
+    },
+    "adresseEtablissement": {
+     "numeroVoieEtablissement": "1",
+     "typeVoieEtablissement": "RUE",
+     "libelleVoieEtablissement": "DES TESTS",
+     "codePostalEtablissement": "21000",
+     "libelleCommuneEtablissement": "DIJON",
+     "codeCommuneEtablissement": "21231",
+     "coordonneeLambertAbscisseEtablissement": "854000.0",
+     "coordonneeLambertOrdonneeEtablissement": "6692000.0"
+    },
+    "periodesEtablissement": [
+     {
+      "dateFin": null,
+      "etatAdministratifEtablissement": "A",
+      "activitePrincipaleEtablissement": "62.01Z",
+      "enseigne1Etablissement": null
+     }
+    ]
+   },
+   {
+    "siren": "444444444",
+    "siret": "44444444400011",
+    "statutDiffusionEtablissement": "O",
+    "trancheEffectifsEtablissement": "11",
+    "activitePrincipaleNAF25Etablissement": "62.10Y",
+    "uniteLegale": {
+     "categorieJuridiqueUniteLegale": "5710",
+     "denominationUniteLegale": "DELTA FERMEE"
+    },
+    "adresseEtablissement": {
+     "numeroVoieEtablissement": "1",
+     "typeVoieEtablissement": "RUE",
+     "libelleVoieEtablissement": "DES TESTS",
+     "codePostalEtablissement": "21000",
+     "libelleCommuneEtablissement": "DIJON",
+     "codeCommuneEtablissement": "21231",
+     "coordonneeLambertAbscisseEtablissement": "854000.0",
+     "coordonneeLambertOrdonneeEtablissement": "6692000.0"
+    },
+    "periodesEtablissement": [
+     {
+      "dateFin": null,
+      "etatAdministratifEtablissement": "F",
+      "activitePrincipaleEtablissement": "62.01Z",
+      "enseigne1Etablissement": null
+     }
+    ]
+   }
+  ]
+ },
+ "lookup": {
+  "header": {
+   "total": 2,
+   "curseur": "*",
+   "curseurSuivant": "*"
+  },
+  "etablissements": [
+   {
+    "siren": "555555555",
+    "siret": "55555555500011",
+    "statutDiffusionEtablissement": "O",
+    "trancheEffectifsEtablissement": "11",
+    "activitePrincipaleNAF25Etablissement": "62.10Y",
+    "uniteLegale": {
+     "categorieJuridiqueUniteLegale": "5710",
+     "denominationUniteLegale": "EPSILON DATA"
+    },
+    "adresseEtablissement": {
+     "numeroVoieEtablissement": "1",
+     "typeVoieEtablissement": "RUE",
+     "libelleVoieEtablissement": "DES TESTS",
+     "codePostalEtablissement": "21000",
+     "libelleCommuneEtablissement": "DIJON",
+     "codeCommuneEtablissement": "21231",
+     "coordonneeLambertAbscisseEtablissement": "854000.0",
+     "coordonneeLambertOrdonneeEtablissement": "6692000.0"
+    },
+    "periodesEtablissement": [
+     {
+      "dateFin": null,
+      "etatAdministratifEtablissement": "A",
+      "activitePrincipaleEtablissement": "62.01Z",
+      "enseigne1Etablissement": null
+     }
+    ]
+   },
+   {
+    "siren": "666666666",
+    "siret": "66666666600011",
+    "statutDiffusionEtablissement": "O",
+    "trancheEffectifsEtablissement": "11",
+    "activitePrincipaleNAF25Etablissement": "62.10Y",
+    "uniteLegale": {
+     "categorieJuridiqueUniteLegale": "1000",
+     "denominationUniteLegale": "MARTIN PAUL"
+    },
+    "adresseEtablissement": {
+     "numeroVoieEtablissement": "1",
+     "typeVoieEtablissement": "RUE",
+     "libelleVoieEtablissement": "DES TESTS",
+     "codePostalEtablissement": "21000",
+     "libelleCommuneEtablissement": "DIJON",
+     "codeCommuneEtablissement": "21231",
+     "coordonneeLambertAbscisseEtablissement": "854000.0",
+     "coordonneeLambertOrdonneeEtablissement": "6692000.0"
+    },
+    "periodesEtablissement": [
+     {
+      "dateFin": null,
+      "etatAdministratifEtablissement": "A",
+      "activitePrincipaleEtablissement": "62.01Z",
+      "enseigne1Etablissement": null
+     }
+    ]
+   }
+  ]
+ }
+}

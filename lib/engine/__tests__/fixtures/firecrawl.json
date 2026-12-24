@@ -1,0 +1,38 @@
+{
+ "home": {
+  "success": true,
+  "data": {
+   "markdown": "# Alpha Logiciel\nNous développons des logiciels de planification pour les hôpitaux.\nAccepter les cookies\n[Mentions légales](https://alpha-logiciel.example.com/mentions-legales)",
+   "links": [
+    "https://alpha-logiciel.example.com/mentions-legales",
+    "https://autre.example.org/x"
+   ],
+   "screenshot": "https://captures.example.com/a.png",
+   "metadata": {
+    "statusCode": 200
+   }
+  }
+ },
+ "legal": {
+  "success": true,
+  "data": {
+   "markdown": "Mentions légales\nALPHA LOGICIEL, SIREN 111 111 111, 1 rue des Tests, 21000 Dijon",
+   "metadata": {
+    "statusCode": 200
+   }
+  }
+ },
+ "search": {
+  "success": true,
+  "data": {
+   "web": [
+    {
+     "url": "https://www.societe.com/alpha"
+    },
+    {
+     "url": "https://alpha-logiciel.example.com/accueil"
+    }
+   ]
+  }
+ }
+}

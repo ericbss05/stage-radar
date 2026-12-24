@@ -1,0 +1,22 @@
+{
+ "jobs": [],
+ "recruiters": [
+  {
+   "workplace": {
+    "siret": "11111111100011",
+    "brand": "Alpha",
+    "website": "https://alpha-logiciel.example.com",
+    "location": {
+     "geopoint": {
+      "type": "Point",
+      "coordinates": [
+       5.041,
+       47.322
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "warnings": []
+}

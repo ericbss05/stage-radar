@@ -8,6 +8,8 @@ import type { ActionResult } from "@/lib/onboarding/schemas";
 import { submitConsents, submitFinal, submitSearch, submitZone, suggestPlaces } from "@/lib/onboarding/service";
 import type { Place } from "@/lib/geo";
 
+import { requestRadar } from "@/lib/engine/inngest/request-radar";
+
 // Server Actions de l'onboarding. Règle commune : l'utilisateur vient TOUJOURS de la session (getCurrentUser),
 // jamais d'un champ envoyé par le navigateur ; chaque fonction appelée n'accède qu'aux lignes de cet utilisateur.
 // Les entrées sont de type `unknown` : elles sont validées avec Zod côté serveur, quoi que dise le client.
@@ -72,5 +74,8 @@ export async function removeCvAction(): Promise<ActionResult<CvView>> {
 
 export async function finishOnboardingAction(): Promise<ActionResult> {
   const user = await getCurrentUser();
-  return user ? submitFinal(user.id) : NO_SESSION;
+  if (!user) return NO_SESSION;
+  const result = await submitFinal(user.id);
+  if (result.ok) await requestRadar(user.id);
+  return result;
 }

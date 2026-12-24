@@ -9,6 +9,7 @@ Trace écrite de ce qui a été **fait** (actions, fichiers, commandes, résulta
 - [01-marketing.md](01-marketing.md) : phase 1, landing (audit initial et session du 2026-12-10)
 - [02-auth-db.md](02-auth-db.md) : phase 2, Clerk, schéma de la base, migration, vérifications (sessions du 2026-12-11)
 - [03-onboarding.md](03-onboarding.md) : phase 3, onboarding en 5 étapes, CV local, chargement
+- [04-moteur.md](04-moteur.md) : moteur de recherche d'entreprises (sources, classement, enrichissement, Inngest)
 - [dependances.md](dependances.md) : dépendances ajoutées (raison, licence, fiabilité)
 - [juridique.md](juridique.md) : vérifications juridiques et points à faire relire
 - [decisions.md](decisions.md) : décisions techniques prises (date, choix, raison)
